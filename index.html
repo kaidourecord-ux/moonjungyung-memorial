@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-fs="100">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>문준경 전도사 순교기념관 — 방문자 안내</title>
 <meta name="description" content="전남 신안군 증도면 문준경 전도사 순교기념관 방문 안내. 관람 시간·휴관일·입장료, 생애 스토리, 전시 안내, 고무신순례길 코스, 오시는 길과 증도 공영버스 시간을 한 화면에서 확인하세요.">
-<meta name="theme-color" content="#1E2A38">
+<meta name="theme-color" content="#141414">
 <meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
 <meta property="og:title" content="문준경 전도사 순교기념관 — 방문자 안내">
@@ -22,8 +22,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="문준경기념관">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="preload" as="image" href="assets/img/hero-mobile.jpg" media="(max-width: 759px)">
-<link rel="preload" as="image" href="assets/img/hero-wide.jpg" media="(min-width: 760px)">
+<link rel="preload" as="image" href="assets/img/statue.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -31,253 +34,310 @@
 
 <header class="nav" id="top">
   <div class="nav-inner">
-    <a class="nav-brand" href="#top" aria-label="맨 위로">
-      <span class="mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#F3ECE0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 21V9"/><path d="M12 9c0-3 2-5 5-5 0 3-2 5-5 5Z"/><path d="M12 12c0-3-2-5-5-5 0 3 2 5 5 5Z"/><path d="M12 16c0-3 2-5 5-5 0 3-2 5-5 5Z"/>
-        </svg>
-      </span>
-      <span class="t">문준경 순교기념관</span>
+    <a class="brand" href="#top">
+      <span class="brand-ko">문준경 순교기념관</span>
+      <span class="brand-en">MOON JUN-KYEONG MEMORIAL</span>
     </a>
-    <nav class="nav-scroll" aria-label="주요 안내">
-      <a class="nav-link" href="#visit">방문 안내</a>
-      <a class="nav-link" href="#story">생애 스토리</a>
-      <a class="nav-link" href="#exhibit">전시 안내</a>
-      <a class="nav-link" href="#course">순례길 코스</a>
-      <a class="nav-link" href="#directions">오시는 길</a>
+
+    <nav class="nav-menu" aria-label="주요 안내">
+      <a class="nav-link" href="#visit" data-nav="visit">방문 안내</a>
+      <a class="nav-link" href="#story" data-nav="story">생애</a>
+      <a class="nav-link" href="#exhibit" data-nav="exhibit">전시</a>
+      <a class="nav-link" href="#course" data-nav="course">순례길</a>
+      <a class="nav-link" href="#directions" data-nav="directions">오시는 길</a>
     </nav>
+
+    <div class="nav-tools">
+      <div class="a11y" role="group" aria-label="화면 설정">
+        <span class="a11y-label">글자</span>
+        <button class="fs-btn" type="button" data-fs="100" aria-pressed="true" aria-label="글자 크기 100퍼센트" title="글자 크기 100%">가</button>
+        <button class="fs-btn" type="button" data-fs="112" aria-pressed="false" aria-label="글자 크기 112퍼센트" title="글자 크기 112%">가</button>
+        <button class="fs-btn" type="button" data-fs="125" aria-pressed="false" aria-label="글자 크기 125퍼센트" title="글자 크기 125%">가</button>
+        <button class="hc-btn" type="button" aria-pressed="false" aria-label="고대비 화면" title="고대비 화면">고대비</button>
+      </div>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="메뉴 열기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+    </div>
   </div>
 </header>
 
-<main id="main">
-
-  <!-- ============ HERO ============ -->
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-media">
-      <picture>
-        <source media="(min-width: 760px)" srcset="assets/img/hero-wide.jpg">
-        <img src="assets/img/hero-mobile.jpg" alt="문준경 전도사 순교기념관 건물 외벽. '문준경전도사순교기념관' 글자와 요한복음 12장 24절 말씀이 새겨져 있다." width="1200" height="900" fetchpriority="high">
-      </picture>
+<!-- 모바일 전체화면 메뉴 -->
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="menu-wordmark">문준경 순교기념관</span>
+    <button class="menu-close" id="menuClose" type="button" aria-label="메뉴 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <nav class="menu-list" aria-label="메뉴">
+    <a href="#visit"><span class="mi-no">01</span><span class="mi-t">방문 안내</span></a>
+    <a href="#story"><span class="mi-no">02</span><span class="mi-t">생애</span></a>
+    <a href="#exhibit"><span class="mi-no">03</span><span class="mi-t">전시</span></a>
+    <a href="#course"><span class="mi-no">04</span><span class="mi-t">순례길</span></a>
+    <a href="#directions"><span class="mi-no">05</span><span class="mi-t">오시는 길</span></a>
+  </nav>
+  <div class="menu-foot">
+    <div class="a11y menu-a11y" role="group" aria-label="화면 설정">
+      <span class="a11y-label">글자</span>
+      <button class="fs-btn" type="button" data-fs="100" aria-pressed="true" aria-label="글자 크기 100퍼센트">가</button>
+      <button class="fs-btn" type="button" data-fs="112" aria-pressed="false" aria-label="글자 크기 112퍼센트">가</button>
+      <button class="fs-btn" type="button" data-fs="125" aria-pressed="false" aria-label="글자 크기 125퍼센트">가</button>
+      <button class="hc-btn" type="button" aria-pressed="false" aria-label="고대비 화면">고대비</button>
     </div>
-    <div class="hero-inner">
-      <p class="hero-eyebrow">전남 신안 · 증도</p>
-      <h1 id="hero-title">문준경 전도사<br>순교기념관</h1>
-      <p class="hero-verse">“밀알 하나가 땅에 떨어져 죽지 아니하면 한 알 그대로 있고, 죽으면 많은 열매를 맺느니라”<cite>요 12:24</cite></p>
-      <div class="hero-chips" aria-label="방문 핵심 정보">
-        <span class="hero-chip">입장료 무료</span>
-        <span class="hero-chip">주차 무료</span>
-        <span class="hero-chip">월–토 개관</span>
-      </div>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="tel:061-271-3455">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          전화 걸기
-        </a>
-        <a class="btn btn-ghost" href="https://map.naver.com/p/search/%EB%AC%B8%EC%A4%80%EA%B2%BD%20%EC%A0%84%EB%8F%84%EC%82%AC%20%EC%88%9C%EA%B5%90%EA%B8%B0%EB%85%90%EA%B4%80" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          지도 열기
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ TODAY STATUS ============ -->
-  <div class="wrap status-wrap">
-    <div class="status" role="status" aria-live="polite">
-      <div class="status-main">
-        <span class="status-dot" id="statusDot" aria-hidden="true"></span>
-        <div>
-          <p class="status-label">오늘의 관람</p>
-          <p class="status-title" id="statusTitle">관람 시간 안내</p>
-          <p class="status-sub" id="statusSub">하절기 09:30–17:30 · 동절기 09:30–17:00 (월–토 개관)</p>
-        </div>
-      </div>
-      <div class="status-hours">
-        <b id="statusHoursLabel">오늘 운영 시간</b>
-        <span id="statusHours">09:30 – 17:00</span>
-      </div>
-      <p class="status-note" id="statusNote">휴관일은 주일(일요일)과 신정·설날 당일·추석 당일·성탄절입니다. 방문 전 <a href="tel:061-271-3455">061-271-3455</a>로 확인하시길 권합니다.</p>
+    <div class="menu-cta">
+      <a class="btn btn-solid" href="tel:061-271-3455">전화 061-271-3455</a>
+      <a class="btn btn-line" href="https://map.naver.com/p/search/%EB%AC%B8%EC%A4%80%EA%B2%BD%20%EC%A0%84%EB%8F%84%EC%82%AC%20%EC%88%9C%EA%B5%90%EA%B8%B0%EB%85%90%EA%B4%80" target="_blank" rel="noopener">지도 열기</a>
     </div>
   </div>
+</div>
 
-  <!-- ============ 01 방문 안내 ============ -->
-  <section class="section" id="visit" aria-labelledby="visit-h">
+<main id="main">
+
+  <!-- ============ 히어로 ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <img class="hero-img" src="assets/img/statue.jpg" alt="문준경 전도사 순교기념관 입구에 세워진 문준경 전도사 동상. 기둥과 화분이 좌우로 놓인 대칭 구조의 복도." width="940" height="627" fetchpriority="high">
+    <div class="hero-body">
+      <p class="hero-label">전남 신안 · 증도</p>
+      <h1 id="hero-title">문준경 전도사<br>순교기념관</h1>
+      <p class="hero-sub">1891–1950, 섬에서 섬으로 복음을 전한 전도사</p>
+      <div class="hero-actions">
+        <a class="btn btn-outline-inv" href="tel:061-271-3455">전화 061-271-3455</a>
+        <a class="btn btn-outline-inv" href="#directions">오시는 길</a>
+      </div>
+    </div>
+    <p class="hero-credit">사진: 한국관광공사</p>
+  </section>
+
+  <!-- ============ 관람정보 밴드 ============ -->
+  <section class="visit" id="visit" aria-labelledby="visit-h">
     <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow"><span class="num">01</span> 방문 안내</p>
-        <h2 id="visit-h">오시기 전에<br>확인하실 것들</h2>
-        <p class="section-lead">증도 초등학교 옆, 바다를 마주한 기념관입니다. <strong>입장료와 주차는 무료</strong>이고, 관람은 약 40분이면 둘러볼 수 있습니다. 주일(일요일)은 문을 닫습니다.</p>
+      <div class="today">
+        <span class="today-dot" id="todayDot" aria-hidden="true"></span>
+        <p class="today-text" id="todayStatus" role="status" aria-live="polite">오늘의 관람 안내</p>
       </div>
-
-      <div class="grid two">
-        <article class="card reveal">
-          <h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>관람 시간</h3>
-          <div class="hours" id="hoursBox">
-            <div class="hours-row" data-season="summer">
-              <span class="season">하절기 <span class="muted">3–10월</span></span>
-              <span class="time">09:30 – 17:30</span>
-            </div>
-            <div class="hours-row" data-season="winter">
-              <span class="season">동절기 <span class="muted">11–2월</span></span>
-              <span class="time">09:30 – 17:00</span>
-            </div>
-          </div>
-          <p class="muted" style="margin-top:10px">월요일부터 토요일까지 개관합니다. 전시를 둘러보는 데는 약 40분이 걸립니다.</p>
-        </article>
-
-        <article class="card reveal">
-          <h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg></span>휴관일 <span class="badge">방문 전 확인</span></h3>
-          <ul class="list">
-            <li><strong>주일(일요일)</strong>은 정기 휴관일입니다.</li>
-            <li>신정(1월 1일), 설날 당일, 추석 당일, 성탄절(12월 25일)은 휴관합니다.</li>
-            <li>기념관 공식 안내는 개관일을 ‘월–토’로 표시하고 주일 휴관을 밝히고 있습니다.</li>
-            <li>임시 휴관·행사 소식은 <a href="http://www.mjk1004.org/sub1_4.asp" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;text-underline-offset:2px">기념관 공지사항</a>에 올라옵니다.</li>
-          </ul>
-          <div class="callout">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-            <span>한국관광공사 안내에는 주일이 빠져 있어 <strong>출처마다 휴관일 표기가 다릅니다.</strong> 일요일이나 연휴에 방문하실 때는 <a href="tel:061-271-3455" style="font-weight:700">061-271-3455</a>로 먼저 확인해 주세요.</span>
-          </div>
-        </article>
-
-        <article class="card reveal">
-          <h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg></span>입장료·주차</h3>
-          <dl class="kv">
-            <div><dt>입장료</dt><dd class="big">무료</dd></div>
-            <div><dt>주차</dt><dd class="big">무료</dd></div>
-            <div><dt>단체 관람</dt><dd>전화 문의</dd></div>
-          </dl>
-          <p class="muted" style="margin-top:10px">단체 관람과 해설 프로그램의 운영 여부·비용은 공식 안내에 없어 전화로 문의해야 합니다.</p>
-        </article>
-
-        <article class="card reveal">
-          <h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>주소·연락처</h3>
-          <p style="font-size:15px;color:var(--ink);font-weight:700;line-height:1.65">전남 신안군 증도면<br>문준경길 234</p>
-          <dl class="kv">
-            <div><dt>지번</dt><dd>증동리 1817</dd></div>
-            <div><dt>우편번호</dt><dd>58807</dd></div>
-            <div><dt>전화</dt><dd><a href="tel:061-271-3455">061-271-3455</a></dd></div>
-            <div><dt>팩스</dt><dd>061-271-3454</dd></div>
-          </dl>
-        </article>
-
-        <article class="card reveal">
-          <h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v11M3 12h18v6M21 18v-4a3 3 0 0 0-3-3H9"/><circle cx="6.5" cy="9.5" r="1.5"/></svg></span>생활관(기억관)</h3>
-          <p>순례자와 단체를 위한 생활관이 함께 있습니다. <strong>100인 정원</strong>이고 취사 시설, 샤워실, 단체 기도실을 갖추고 있습니다.</p>
-          <div class="callout">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-            <span>객실 구성과 이용 요금, 예약 절차는 공식 홈페이지에 안내가 없습니다. <strong>061-271-3455</strong>로 미리 문의해 주세요.</span>
-          </div>
-        </article>
-
-        <article class="card card-tint reveal">
-          <h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.3 5.8.5-4.4 3.8 1.3 5.6L12 15.4 7.1 18.2l1.3-5.6L4 8.8l5.8-.5L12 3z"/></svg></span>함께 둘러보기</h3>
-          <p>기념관에서 이어지는 순례 코스와 증도의 볼거리를 함께 보시면 좋습니다. 아래 <a href="#course" style="font-weight:700;text-decoration:underline;text-underline-offset:2px">순례길 코스</a>와 <a href="#directions" style="font-weight:700;text-decoration:underline;text-underline-offset:2px">오시는 길</a>에서 확인하실 수 있습니다.</p>
-        </article>
+      <h2 id="visit-h" class="sr-only">관람 정보</h2>
+      <div class="band">
+        <div class="band-cell">
+          <p class="band-label">관람 시간</p>
+          <p class="band-num">09:30 – 17:30</p>
+          <p class="band-sub">하절기 3–10월 · 동절기 11–2월은 17:00까지</p>
+        </div>
+        <div class="band-cell">
+          <p class="band-label">휴관일</p>
+          <p class="band-num band-num-sm">주일 · 신정 · 설날 · 추석 · 성탄절</p>
+          <p class="band-sub">방문 전 전화 확인을 권합니다</p>
+        </div>
+        <div class="band-cell">
+          <p class="band-label">입장료 · 주차</p>
+          <p class="band-num">무료</p>
+          <p class="band-sub">단체 관람은 전화 문의</p>
+        </div>
       </div>
+      <p class="visit-note" id="statusNote">휴관일은 주일(일요일)과 신정·설날 당일·추석 당일·성탄절입니다. 방문 전 <a href="tel:061-271-3455">061-271-3455</a>로 확인하시길 권합니다.</p>
     </div>
   </section>
 
-  <!-- ============ 02 생애 스토리 ============ -->
+  <!-- ============ 01 방문 안내 ============ -->
+  <section class="section" id="info" aria-labelledby="info-h">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="label"><span class="label-no">01</span><span>방문 안내</span><span class="label-line" aria-hidden="true"></span></p>
+        <h2 id="info-h">오시기 전에<br>확인하실 것들</h2>
+        <p class="lead">증도 초등학교 옆, 바다를 마주한 기념관입니다. <strong>입장료와 주차는 무료</strong>이고, 관람은 약 40분이면 둘러볼 수 있습니다. 주일(일요일)은 문을 닫습니다.</p>
+      </div>
+
+      <dl class="facts reveal">
+        <div class="fact">
+          <dt>관람 시간</dt>
+          <dd>
+            <span class="hours-inline" id="hoursBox">
+              <span class="hr" data-season="summer"><span class="hr-l">하절기 3–10월</span><span class="hr-v">09:30 – 17:30</span></span>
+              <span class="hr" data-season="winter"><span class="hr-l">동절기 11–2월</span><span class="hr-v">09:30 – 17:00</span></span>
+            </span>
+            <span class="fact-note">월요일부터 토요일까지 개관합니다. 전시를 둘러보는 데는 약 40분이 걸립니다.</span>
+          </dd>
+        </div>
+
+        <div class="fact">
+          <dt>휴관일</dt>
+          <dd>
+            주일(일요일) · 신정(1월 1일) · 설날 당일 · 추석 당일 · 성탄절(12월 25일)
+            <span class="fact-note">기념관 공식 안내는 개관일을 ‘월–토’로 표시하고 주일 휴관을 밝히고 있습니다. 임시 휴관·행사 소식은 <a href="http://www.mjk1004.org/sub1_4.asp" target="_blank" rel="noopener">기념관 공지사항</a>에 올라옵니다.</span>
+            <span class="fact-note">한국관광공사 안내에는 주일이 빠져 있어 출처마다 휴관일 표기가 다릅니다. 일요일이나 연휴에 방문하실 때는 <a href="tel:061-271-3455">061-271-3455</a>로 먼저 확인해 주세요.</span>
+          </dd>
+        </div>
+
+        <div class="fact">
+          <dt>입장료 · 주차</dt>
+          <dd>
+            무료 · 주차 무료 · 단체 관람은 전화 문의
+            <span class="fact-note">단체 관람과 해설 프로그램의 운영 여부·비용은 공식 안내에 없어 전화로 문의해야 합니다.</span>
+          </dd>
+        </div>
+
+        <div class="fact">
+          <dt>주소</dt>
+          <dd>
+            전남 신안군 증도면 문준경길 234 (증동리 1817)
+            <span class="fact-note">우편번호 58807 · 증도초등학교 옆 · 지번 증동리 1817</span>
+          </dd>
+        </div>
+
+        <div class="fact">
+          <dt>연락처</dt>
+          <dd>
+            061-271-3455 · 팩스 061-271-3454
+            <span class="fact-note">관람·생활관·단체 문의 모두 같은 번호로 받습니다.</span>
+          </dd>
+        </div>
+
+        <div class="fact">
+          <dt>생활관(기억관)</dt>
+          <dd>
+            100인 정원 · 취사 시설 · 샤워실 · 단체 기도실
+            <span class="fact-note">순례자와 단체를 위한 생활관이 함께 있습니다. 객실 구성과 이용 요금, 예약 절차는 공식 홈페이지에 안내가 없습니다. 061-271-3455로 미리 문의해 주세요.</span>
+          </dd>
+        </div>
+      </dl>
+
+      <p class="after-facts reveal">기념관에서 이어지는 순례 코스와 증도의 볼거리를 함께 보시면 좋습니다. 아래 <a href="#course">순례길 코스</a>와 <a href="#directions">오시는 길</a>에서 확인하실 수 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- ============ 02 생애 ============ -->
   <section class="section" id="story" aria-labelledby="story-h">
     <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow"><span class="num">02</span> 생애 스토리</p>
+      <div class="head reveal">
+        <p class="label"><span class="label-no">02</span><span>생애</span><span class="label-line" aria-hidden="true"></span></p>
         <h2 id="story-h">섬에서 섬으로,<br>복음을 전한 삶</h2>
-        <p class="section-lead">문준경(1891~1950) 전도사가 걸어온 길을 여덟 장으로 정리했습니다. 1차 사료와 공식 자료로 확인된 내용만 담고, 출처가 갈리는 부분은 날짜를 비워 두었습니다.</p>
+        <p class="lead">문준경(1891~1950) 전도사가 걸어온 길을 여덟 장으로 정리했습니다. 1차 사료와 공식 자료로 확인된 내용만 담고, 출처가 갈리는 부분은 날짜를 비워 두었습니다.</p>
       </div>
 
-      <div class="story">
-        <article class="story-card reveal">
-          <p class="no">01</p>
-          <h3>‘도서복음의 어머니’</h3>
-          <p>문준경(1891~1950) 전도사는 전남 신안 암태도에서 태어나 증도를 비롯한 신안의 섬들에 복음을 전하고 교회를 세운 성결교 전도사입니다. 순교지 비석에는 <span class="em">‘도서복음의 어머니’</span>라고 새겨져 있습니다.</p>
-          <p class="note-inline">언론에서는 ‘섬 선교의 어머니’로도 불렀습니다.</p>
-          <p class="src"><span class="s-lbl">출처</span>
-            <a href="https://encykorea.aks.ac.kr/Article/E0076631" target="_blank" rel="noopener">한국민족문화대백과</a>
-            <a href="https://shinan.grandculture.net/shinan/toc/GC09800756" target="_blank" rel="noopener">디지털신안문화대전</a>
-            <a href="https://www.hankookilbo.com/news/article/A2020112210410003261" target="_blank" rel="noopener">한국일보</a>
-          </p>
-        </article>
+      <ol class="timeline">
+        <li class="tl reveal">
+          <p class="tl-year">1891</p>
+          <div class="tl-body">
+            <h3>‘도서복음의 어머니’</h3>
+            <p>문준경(1891~1950) 전도사는 전남 신안 암태도에서 태어나 증도를 비롯한 신안의 섬들에 복음을 전하고 교회를 세운 성결교 전도사입니다. 순교지 비석에는 <span class="em">‘도서복음의 어머니’</span>라고 새겨져 있습니다.</p>
+            <p class="tl-note">언론에서는 ‘섬 선교의 어머니’로도 불렀습니다.</p>
+            <p class="src">
+              <span class="s-lbl">출처</span>
+              <a href="https://encykorea.aks.ac.kr/Article/E0076631" target="_blank" rel="noopener">한국민족문화대백과</a>
+              <a href="https://shinan.grandculture.net/shinan/toc/GC09800756" target="_blank" rel="noopener">디지털신안문화대전</a>
+              <a href="https://www.hankookilbo.com/news/article/A2020112210410003261" target="_blank" rel="noopener">한국일보(2020)</a>
+              <span class="s-date">접속일 2026-12-11</span>
+            </p>
+          </div>
+        </li>
 
-        <article class="story-card reveal">
-          <p class="no">02</p>
-          <h3>목포에서 만난 믿음</h3>
-          <p>열일곱에 결혼했지만 남편이 돌보지 않아 오랜 세월 시부모를 모시고 살았습니다. 시아버지에게 한글을 배웠고, 목포로 나와 삯바느질을 하며 북교동성결교회에서 신앙을 갖게 되었습니다.</p>
-          <p class="src"><span class="s-lbl">출처</span>
-            <a href="https://www.kehcnews.co.kr/news/articleView.html?idxno=8577" target="_blank" rel="noopener">한국성결신문</a>
-            <a href="https://shinan.grandculture.net/shinan/toc/GC09800756" target="_blank" rel="noopener">디지털신안문화대전</a>
-          </p>
-        </article>
+        <li class="tl reveal">
+          <p class="tl-year"></p>
+          <div class="tl-body">
+            <h3>목포에서 만난 믿음</h3>
+            <p>열일곱에 결혼했지만 남편이 돌보지 않아 오랜 세월 시부모를 모시고 살았습니다. 시아버지에게 한글을 배웠고, 목포로 나와 삯바느질을 하며 북교동성결교회에서 신앙을 갖게 되었습니다.</p>
+            <p class="src">
+              <span class="s-lbl">출처</span>
+              <a href="https://www.kehcnews.co.kr/news/articleView.html?idxno=8577" target="_blank" rel="noopener">한국성결신문</a>
+              <a href="https://shinan.grandculture.net/shinan/toc/GC09800756" target="_blank" rel="noopener">디지털신안문화대전</a>
+              <span class="s-date">접속일 2026-12-11</span>
+            </p>
+          </div>
+        </li>
 
-        <article class="story-card reveal">
-          <p class="no">03</p>
-          <h3>경성성서학원으로</h3>
-          <p>1931년 경성성서학원에 들어가 공부했고 1936년에 졸업했습니다. 학업 중 첫 방학에 섬으로 내려가 전도했고, 그 첫 열매가 임자진리교회로 기록되어 있습니다.</p>
-          <p class="note-inline">임자진리교회 개척 연도는 자료마다 달라(1932년·1933년) 카드에는 연도를 쓰지 않았습니다.</p>
-          <p class="src"><span class="s-lbl">출처</span>
-            <a href="https://www.kehcnews.co.kr/news/articleView.html?idxno=8577" target="_blank" rel="noopener">한국성결신문</a>
-            <a href="https://shinan.grandculture.net/shinan/toc/GC09801003" target="_blank" rel="noopener">디지털신안문화대전(임자진리교회)</a>
-          </p>
-        </article>
+        <li class="tl reveal">
+          <p class="tl-year">1931</p>
+          <div class="tl-body">
+            <h3>경성성서학원으로</h3>
+            <p>1931년 경성성서학원에 들어가 공부했고 1936년에 졸업했습니다. 학업 중 첫 방학에 섬으로 내려가 전도했고, 그 첫 열매가 임자진리교회로 기록되어 있습니다.</p>
+            <p class="tl-note">임자진리교회 개척 연도는 자료마다 달라(1932년·1933년) 이 항목에는 연도를 쓰지 않았습니다.</p>
+            <p class="src">
+              <span class="s-lbl">출처</span>
+              <a href="https://www.kehcnews.co.kr/news/articleView.html?idxno=8577" target="_blank" rel="noopener">한국성결신문</a>
+              <a href="https://shinan.grandculture.net/shinan/toc/GC09801003" target="_blank" rel="noopener">디지털신안문화대전(임자진리교회)</a>
+              <span class="s-date">접속일 2026-12-11</span>
+            </p>
+          </div>
+        </li>
 
-        <article class="story-card reveal">
-          <p class="no">04</p>
-          <h3>섬에서 섬으로</h3>
-          <p>졸업 뒤에는 나룻배를 타고 섬들을 돌며 교회를 세웠습니다. 증동리교회(1935), 대초리교회(1936)가 대표적입니다. 한 해에 <span class="em">고무신 아홉 켤레</span>가 닳았다는 이야기가 전해집니다. 신안 일대에 세운 교회는 100여 곳으로 소개됩니다.</p>
-          <p class="src"><span class="s-lbl">출처</span>
-            <a href="https://shinan.grandculture.net/shinan/toc/GC09800756" target="_blank" rel="noopener">디지털신안문화대전</a>
-            <a href="https://monthly.chosun.com/news/articleView.html?idxno=7716" target="_blank" rel="noopener">월간조선</a>
-            <a href="https://www.shinan.go.kr/home/tour/island_tour/jeungdo/slow_city/slow_city_14/page.wscms" target="_blank" rel="noopener">신안군 문화관광</a>
-          </p>
-        </article>
+        <li class="tl reveal">
+          <p class="tl-year">1935</p>
+          <div class="tl-body">
+            <h3>섬에서 섬으로</h3>
+            <p>졸업 뒤에는 나룻배를 타고 섬들을 돌며 교회를 세웠습니다. 증동리교회(1935), 대초리교회(1936)가 대표적입니다. 한 해에 <span class="em">고무신 아홉 켤레</span>가 닳았다는 이야기가 전해집니다. 신안 일대에 세운 교회는 100여 곳으로 소개됩니다.</p>
+            <p class="src">
+              <span class="s-lbl">출처</span>
+              <a href="https://shinan.grandculture.net/shinan/toc/GC09800756" target="_blank" rel="noopener">디지털신안문화대전</a>
+              <a href="https://monthly.chosun.com/news/articleView.html?idxno=7716" target="_blank" rel="noopener">월간조선</a>
+              <a href="https://www.shinan.go.kr/home/tour/island_tour/jeungdo/slow_city/slow_city_14/page.wscms" target="_blank" rel="noopener">신안군 문화관광</a>
+              <span class="s-date">접속일 2026-12-11</span>
+            </p>
+          </div>
+        </li>
 
-        <article class="story-card reveal">
-          <p class="no">05</p>
-          <h3>이어진 사람들</h3>
-          <p>그의 전도로 목사가 된 사람이 50여 명이라고 전해지며, 김준곤·이만신·정태기 목사가 문준경에게서 <span class="em">영향을 받은 인물</span>로 소개됩니다.</p>
-          <p class="src"><span class="s-lbl">출처</span>
-            <a href="https://shinan.grandculture.net/shinan/toc/GC09800531" target="_blank" rel="noopener">디지털신안문화대전(순교지)</a>
-            <a href="https://www.kehcnews.co.kr/news/articleView.html?idxno=8577" target="_blank" rel="noopener">한국성결신문</a>
-          </p>
-        </article>
+        <li class="tl reveal">
+          <p class="tl-year"></p>
+          <div class="tl-body">
+            <h3>이어진 사람들</h3>
+            <p>그의 전도로 목사가 된 사람이 50여 명이라고 전해지며, 김준곤·이만신·정태기 목사가 문준경에게서 <span class="em">영향을 받은 인물</span>로 소개됩니다.</p>
+            <p class="src">
+              <span class="s-lbl">출처</span>
+              <a href="https://shinan.grandculture.net/shinan/toc/GC09800531" target="_blank" rel="noopener">디지털신안문화대전(순교지)</a>
+              <a href="https://www.kehcnews.co.kr/news/articleView.html?idxno=8577" target="_blank" rel="noopener">한국성결신문</a>
+              <span class="s-date">접속일 2026-12-11</span>
+            </p>
+          </div>
+        </li>
 
-        <article class="story-card reveal">
-          <p class="no">06</p>
-          <h3>어려운 시기</h3>
-          <p>1943년 일제의 신사참배 강요에 맞서 고문을 받았고, 그해 성결교회 해산 명령으로 교회들이 문을 닫았습니다.</p>
-          <p class="src"><span class="s-lbl">출처</span>
-            <a href="https://encykorea.aks.ac.kr/Article/E0076631" target="_blank" rel="noopener">한국민족문화대백과</a>
-            <a href="https://shinan.grandculture.net/shinan/toc/GC09801003" target="_blank" rel="noopener">디지털신안문화대전</a>
-          </p>
-        </article>
+        <li class="tl reveal">
+          <p class="tl-year">1943</p>
+          <div class="tl-body">
+            <h3>어려운 시기</h3>
+            <p>1943년 일제의 신사참배 강요에 맞서 고문을 받았고, 그해 성결교회 해산 명령으로 교회들이 문을 닫았습니다.</p>
+            <p class="src">
+              <span class="s-lbl">출처</span>
+              <a href="https://encykorea.aks.ac.kr/Article/E0076631" target="_blank" rel="noopener">한국민족문화대백과</a>
+              <a href="https://shinan.grandculture.net/shinan/toc/GC09801003" target="_blank" rel="noopener">디지털신안문화대전</a>
+              <span class="s-date">접속일 2026-12-11</span>
+            </p>
+          </div>
+        </li>
 
-        <article class="story-card reveal">
-          <p class="no">07</p>
-          <h3>돌아온 섬</h3>
-          <p>6·25전쟁 중 섬이 점령되자 목포로 끌려갔다가 풀려났습니다. 주변에서 말렸지만, 남아 있는 교인들이 걱정되어 증도로 돌아왔습니다. <span class="em">1950년 10월 5일</span>, 증도의 바닷가에서 순교했습니다.</p>
-          <p class="note-inline">목포로 압송된 날짜는 자료마다 달라 카드에 쓰지 않았습니다. 순교일 1950년 10월 5일은 모든 출처가 일치합니다.</p>
-          <p class="src"><span class="s-lbl">출처</span>
-            <a href="https://encykorea.aks.ac.kr/Article/E0076631" target="_blank" rel="noopener">한국민족문화대백과</a>
-            <a href="https://www.hankookilbo.com/news/article/A2020112210410003261" target="_blank" rel="noopener">한국일보</a>
-            <a href="https://kmib.co.kr/article/20170520500006" target="_blank" rel="noopener">국민일보</a>
-          </p>
-        </article>
+        <li class="tl reveal">
+          <p class="tl-year">1950</p>
+          <div class="tl-body">
+            <h3>돌아온 섬</h3>
+            <p>6·25전쟁 중 섬이 점령되자 목포로 끌려갔다가 풀려났습니다. 주변에서 말렸지만, 남아 있는 교인들이 걱정되어 증도로 돌아왔습니다. <span class="em">1950년 10월 5일</span>, 증도의 바닷가에서 순교했습니다.</p>
+            <p class="tl-note">목포로 압송된 날짜는 자료마다 달라 이 항목에 쓰지 않았습니다. 순교일 1950년 10월 5일은 모든 출처가 일치합니다.</p>
+            <p class="src">
+              <span class="s-lbl">출처</span>
+              <a href="https://encykorea.aks.ac.kr/Article/E0076631" target="_blank" rel="noopener">한국민족문화대백과</a>
+              <a href="https://www.hankookilbo.com/news/article/A2020112210410003261" target="_blank" rel="noopener">한국일보(2020)</a>
+              <a href="https://kmib.co.kr/article/20170520500006" target="_blank" rel="noopener">국민일보(2017)</a>
+              <span class="s-date">접속일 2026-12-11</span>
+            </p>
+          </div>
+        </li>
 
-        <article class="story-card reveal">
-          <p class="no">08</p>
-          <h3>기억하는 자리</h3>
-          <p>순교지는 2009년 <span class="em">신안군 향토기념물 제2호</span>로 지정되었습니다(증도면 증동리). 그를 기리는 순교기념관이 2013년 5월 21일 증도에 문을 열었습니다.</p>
-          <p class="src"><span class="s-lbl">출처</span>
-            <a href="https://shinan.grandculture.net/shinan/toc/GC09800531" target="_blank" rel="noopener">디지털신안문화대전(순교지)</a>
-            <a href="http://www.mjk1004.org/sub1_2.asp" target="_blank" rel="noopener">기념관 공식 홈페이지 연혁</a>
-          </p>
-        </article>
-      </div>
+        <li class="tl reveal">
+          <p class="tl-year">2009</p>
+          <div class="tl-body">
+            <h3>기억하는 자리</h3>
+            <p>순교지는 2009년 <span class="em">신안군 향토기념물 제2호</span>로 지정되었습니다(증도면 증동리). 그를 기리는 순교기념관이 2013년 5월 21일 증도에 문을 열었습니다.</p>
+            <p class="src">
+              <span class="s-lbl">출처</span>
+              <a href="https://shinan.grandculture.net/shinan/toc/GC09800531" target="_blank" rel="noopener">디지털신안문화대전(순교지)</a>
+              <a href="http://www.mjk1004.org/sub1_2.asp" target="_blank" rel="noopener">기념관 공식 홈페이지 연혁</a>
+              <span class="s-date">접속일 2026-12-11</span>
+            </p>
+          </div>
+        </li>
+      </ol>
 
       <details class="disclose reveal">
         <summary>
           <span>자료 안내 — 출처마다 다른 기록과 인용 기준</span>
-          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </summary>
         <div class="body">
           <ul>
@@ -296,211 +356,133 @@
     </div>
   </section>
 
-  <!-- ============ 03 전시 안내 ============ -->
+  <!-- ============ 03 전시 ============ -->
   <section class="section" id="exhibit" aria-labelledby="exhibit-h">
     <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow"><span class="num">03</span> 전시 안내</p>
+      <div class="head reveal">
+        <p class="label"><span class="label-no">03</span><span>전시</span><span class="label-line" aria-hidden="true"></span></p>
         <h2 id="exhibit-h">1층 상설전시와<br>2층 역사실</h2>
-        <p class="section-lead">입구의 동상에서 시작해 1층 전시실을 지나 2층 성결교회 역사실까지 이어집니다. 전시는 생애의 흐름을 따라 배치되어 있습니다.</p>
+        <p class="lead">입구의 동상에서 시작해 1층 전시실을 지나 2층 성결교회 역사실까지 이어집니다. 전시는 생애의 흐름을 따라 배치되어 있습니다.</p>
       </div>
 
-      <div class="split">
-        <div class="reveal">
-          <figure class="photo">
-            <img src="assets/img/statue.jpg" alt="기념관 입구에 세워진 문준경 전도사 동상. 양옆에 화분이 놓여 있다." width="940" height="627" loading="lazy" decoding="async">
-            <figcaption>기념관 입구의 문준경 전도사 동상 · 사진: 한국관광공사</figcaption>
-          </figure>
+      <div class="reveal">
+        <div class="tabs" role="tablist" aria-label="층별 전시">
+          <button class="tab" type="button" role="tab" id="tab-1f" aria-selected="true" aria-controls="panel-1f">1F 상설전시</button>
+          <button class="tab" type="button" role="tab" id="tab-2f" aria-selected="false" aria-controls="panel-2f" tabindex="-1">2F 성결교회 역사실</button>
+        </div>
 
-          <article class="card" style="margin-top:14px">
-            <h3>소장 유품</h3>
-            <p>전시실에는 전도사가 실제로 쓰던 물건들이 남아 있습니다.</p>
-            <div class="chips">
-              <span class="chip">재봉틀</span>
-              <span class="chip">절구</span>
-              <span class="chip">성경책</span>
-              <span class="chip">종</span>
-              <span class="chip">돋보기</span>
-              <span class="chip">경성성서학원 졸업장</span>
+        <div class="panel is-active" id="panel-1f" role="tabpanel" aria-labelledby="tab-1f" tabindex="0">
+          <dl class="zones">
+            <div><dt>회랑실</dt><dd>입구에서 전시실로 이어지는 도입 공간입니다.</dd></div>
+            <div><dt>예수님을 영접하다</dt><dd>유품과 함께 신앙의 시작을 보여주는 구역입니다.</dd></div>
+            <div><dt>순교자 문준경</dt><dd>순교 장면을 담은 부조와 기록이 걸려 있습니다.</dd></div>
+            <div><dt>사역을 준비하며</dt><dd>경성성서학원 시절과 사역을 준비하던 시간입니다.</dd></div>
+            <div><dt>인간 문준경, 고난의 삶</dt><dd>출생부터 순교까지 연도별 패널과 유품으로 이어집니다.</dd></div>
+            <div><dt>한국의 성결교회</dt><dd>교단의 발자취를 담은 패널 전시입니다.</dd></div>
+            <div>
+              <dt>함께 둘러볼 곳</dt>
+              <dd>휴게공간과 사무실, 노둣길·순교체험관, 시청각실과 기도실이 있습니다.
+                <span class="tagline">기도와 묵상을 위한 공간이 마련되어 있습니다.</span>
+              </dd>
             </div>
-            <p class="muted" style="margin-top:10px">출처: 한국관광공사 관광정보(2026-09-02 갱신), 국민일보</p>
-          </article>
+          </dl>
+
+          <div style="margin-top:36px">
+            <h3 class="subhead">소장 유품</h3>
+            <p class="artifacts">재봉틀 · 절구 · 성경책 · 종 · 돋보기 · 경성성서학원 졸업장</p>
+            <p class="src">
+              <span class="s-lbl">출처</span>
+              <a href="https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=37d62d60-08f7-4adc-9898-599d7b184a09" target="_blank" rel="noopener">한국관광공사 관광정보</a>
+              <a href="https://kmib.co.kr/article/20170520500006" target="_blank" rel="noopener">국민일보(2017)</a>
+              <span class="s-date">접속일 2026-12-11</span>
+            </p>
+            <p class="after-facts">전시실에는 전도사가 실제로 쓰던 물건들이 남아 있습니다.</p>
+          </div>
         </div>
 
-        <div class="reveal">
-          <ol class="zone-list">
-            <li class="zone">
-              <span class="z-no" aria-hidden="true">01</span>
-              <div>
-                <h4>회랑실</h4>
-                <p>입구에서 전시실로 이어지는 도입 공간입니다.</p>
-              </div>
-            </li>
-            <li class="zone">
-              <span class="z-no" aria-hidden="true">02</span>
-              <div>
-                <h4>예수님을 영접하다</h4>
-                <p>유품과 함께 신앙의 시작을 보여주는 구역입니다.</p>
-              </div>
-            </li>
-            <li class="zone">
-              <span class="z-no" aria-hidden="true">03</span>
-              <div>
-                <h4>순교자 문준경</h4>
-                <p>순교 장면을 담은 부조와 기록이 걸려 있습니다.</p>
-              </div>
-            </li>
-            <li class="zone">
-              <span class="z-no" aria-hidden="true">04</span>
-              <div>
-                <h4>사역을 준비하며</h4>
-                <p>경성성서학원 시절과 사역을 준비하던 시간입니다.</p>
-              </div>
-            </li>
-            <li class="zone">
-              <span class="z-no" aria-hidden="true">05</span>
-              <div>
-                <h4>인간 문준경, 고난의 삶</h4>
-                <p>출생부터 순교까지 연도별 패널과 유품으로 이어집니다.</p>
-              </div>
-            </li>
-            <li class="zone">
-              <span class="z-no" aria-hidden="true">06</span>
-              <div>
-                <h4>한국의 성결교회</h4>
-                <p>교단의 발자취를 담은 패널 전시입니다.</p>
-              </div>
-            </li>
-            <li class="zone">
-              <span class="z-no" aria-hidden="true">+</span>
-              <div>
-                <h4>함께 둘러볼 곳</h4>
-                <p>휴게공간과 사무실, 노둣길·순교체험관, 시청각실과 기도실이 있습니다.</p>
-                <p class="tagline">기도와 묵상을 위한 공간이 마련되어 있습니다.</p>
-              </div>
-            </li>
-          </ol>
+        <div class="panel" id="panel-2f" role="tabpanel" aria-labelledby="tab-2f" tabindex="0">
+          <p class="panel-note">2024년 10월 4일 개관</p>
+          <p class="lead" style="margin-bottom:22px">기념관 2층에 자리한 역사실은 1901년부터 1943년까지의 교단 역사를 다룹니다. 교단의 순교지 10곳을 소개하고, 디지털 역사자료관을 함께 운영합니다.</p>
+          <dl class="zones">
+            <div><dt>전시실</dt><dd>195.04㎡ (59평)</dd></div>
+            <div><dt>기획실</dt><dd>26.44㎡ (8평)</dd></div>
+            <div><dt>다루는 시기</dt><dd>1901 – 1943년</dd></div>
+          </dl>
+          <p class="src">
+            <span class="s-lbl">출처</span>
+            <a href="https://www.kehc.org/home/general_news/read_post/24787" target="_blank" rel="noopener">기독교대한성결교회 총회 뉴스(2024)</a>
+            <span class="s-date">접속일 2026-12-11</span>
+          </p>
         </div>
       </div>
+    </div>
 
-      <article class="card card-tint reveal" style="margin-top:20px">
-        <h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg></span>2층 성결교회 역사실</h3>
-        <p style="margin:-2px 0 10px"><span class="badge gold">2024년 10월 4일 개관</span></p>
-        <p>기념관 2층에 자리한 역사실은 1901년부터 1943년까지의 교단 역사를 다룹니다. 교단의 순교지 10곳을 소개하고, 디지털 역사자료관을 함께 운영합니다.</p>
-        <dl class="kv">
-          <div><dt>전시실</dt><dd>195.04㎡ (59평)</dd></div>
-          <div><dt>기획실</dt><dd>26.44㎡ (8평)</dd></div>
-          <div><dt>다루는 시기</dt><dd>1901 – 1943년</dd></div>
-        </dl>
-        <p class="muted" style="margin-top:10px">출처: 기독교대한성결교회 총회 뉴스(2024-10-04 개관)</p>
-      </article>
+    <div class="photos">
+      <figure class="figure bleed reveal">
+        <img src="assets/img/hero-wide.jpg" alt="문준경 전도사 순교기념관 건물 외벽. ‘문준경전도사순교기념관’ 글자와 요한복음 12장 24절 말씀이 새겨져 있다." width="1200" height="900" loading="lazy" decoding="async">
+        <div class="wrap-cap">
+          <figcaption>기념관 외벽 — 요한복음 12장 24절 말씀이 새겨져 있다 (출처: 문준경 전도사 순교기념관 공식 홈페이지, 접속일: 2026-12-11)
+            <span class="cap-note">“밀알 하나가 땅에 떨어져 죽지 아니하면 한 알 그대로 있고, 죽으면 많은 열매를 맺느니라” 요 12:24</span>
+          </figcaption>
+        </div>
+      </figure>
+      <figure class="figure photo-narrow wrap reveal">
+        <img src="assets/img/exterior-collage.jpg" alt="문준경 전도사 순교기념관 외관과, 기념비·전시 패널·벽화 장면을 함께 담은 사진." width="708" height="557" loading="lazy" decoding="async">
+        <figcaption>문준경 전도사 순교기념관 외관과 전시 장면 (출처: 신안군 문화관광, 접속일: 2026-12-11)</figcaption>
+      </figure>
     </div>
   </section>
 
-  <!-- ============ 04 순례길 코스 ============ -->
+  <!-- ============ 04 순례길 ============ -->
   <section class="section" id="course" aria-labelledby="course-h">
     <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow"><span class="num">04</span> 순례길 코스</p>
+      <div class="head reveal">
+        <p class="label"><span class="label-no">04</span><span>순례길</span><span class="label-line" aria-hidden="true"></span></p>
         <h2 id="course-h">고무신 신고 걷던 길,<br>지금의 순례길</h2>
-        <p class="section-lead">문준경 전도사가 섬을 걸어 다니던 길을 따라 <strong>고무신순례길</strong>이 나 있습니다. 기념관을 중심으로 반나절 코스로 둘러볼 수 있습니다.</p>
+        <p class="lead">문준경 전도사가 섬을 걸어 다니던 길을 따라 <strong>고무신순례길</strong>이 나 있습니다. 기념관을 중심으로 반나절 코스로 둘러볼 수 있습니다.</p>
       </div>
 
-      <div class="grid two">
-        <article class="course-card reveal">
-          <h3>기념관 투어 코스</h3>
-          <p class="sub">약 2시간 · 도보</p>
-          <ol class="route">
-            <li>
-              <span class="pin" aria-hidden="true">1</span>
-              <div class="r-name">순교기념관</div>
-              <div class="r-meta">40분</div>
-              <div class="r-desc">1층 상설전시와 2층 역사실을 둘러봅니다.</div>
-            </li>
-            <li>
-              <span class="pin" aria-hidden="true">2</span>
-              <div class="r-name">증동리교회</div>
-              <div class="r-meta">20분</div>
-              <div class="r-desc">전도사가 세운 교회입니다. 기념관에서 가깝습니다.</div>
-            </li>
-            <li>
-              <span class="pin" aria-hidden="true">3</span>
-              <div class="r-name">문준경 전도사 순교지</div>
-              <div class="r-meta">20분</div>
-              <div class="r-desc">바닷가 백사장 순교지와 기념비가 있습니다.</div>
-            </li>
-            <li>
-              <span class="pin" aria-hidden="true">4</span>
-              <div class="r-name">짱뚱어다리</div>
-              <div class="r-meta">20분</div>
-              <div class="r-desc">갯벌 위로 놓인 472m 길이의 나무다리입니다.</div>
-            </li>
-            <li>
-              <span class="pin" aria-hidden="true">5</span>
-              <div class="r-name">노두길</div>
-              <div class="r-meta">20분</div>
-              <div class="r-desc">화도와 증도를 잇는 바닷길입니다.</div>
-            </li>
-          </ol>
-        </article>
-
+      <div class="course-top">
         <div class="reveal">
-          <article class="course-card">
-            <h3>고무신순례길 1코스</h3>
-            <p class="sub">증도 안에서 걷는 코스</p>
-            <p class="course-line">
-              <span class="hop"><span class="stop">증동리교회</span><span class="arw">→</span></span>
-              <span class="hop"><span class="stop">기념관</span><span class="arw">→</span></span>
-              <span class="hop"><span class="stop">상정봉 기도처</span><span class="arw">→</span></span>
-              <span class="hop"><span class="stop">순교묘지</span></span>
+          <p class="subhead">기념관 투어 코스 <span style="font-family:var(--sans);font-size:.76rem;font-weight:400;color:var(--ink-3);letter-spacing:0">약 2시간 · 도보</span></p>
+          <ol class="route">
+            <li><span class="no">01</span><span class="name">순교기념관</span><span class="time">40분</span><p class="desc">1층 상설전시와 2층 역사실을 둘러봅니다.</p></li>
+            <li><span class="no">02</span><span class="name">증동리교회</span><span class="time">20분</span><p class="desc">전도사가 세운 교회입니다. 기념관에서 가깝습니다.</p></li>
+            <li><span class="no">03</span><span class="name">문준경 전도사 순교지</span><span class="time">20분</span><p class="desc">바닷가 백사장 순교지와 기념비가 있습니다.</p></li>
+            <li><span class="no">04</span><span class="name">짱뚱어다리</span><span class="time">20분</span><p class="desc">갯벌 위로 놓인 472m 길이의 나무다리입니다.</p></li>
+            <li><span class="no">05</span><span class="name">노두길</span><span class="time">20분</span><p class="desc">화도와 증도를 잇는 바닷길입니다.</p></li>
+          </ol>
+
+          <div style="margin-top:40px" class="reveal">
+            <p class="subhead">코스 일정</p>
+            <div class="courses">
+              <div class="course">
+                <h3>고무신순례길 1코스</h3>
+                <p class="sub">증도 안에서 걷는 코스</p>
+                <p class="course-line">증동리교회<span class="arw">→</span>기념관<span class="arw">→</span>상정봉 기도처<span class="arw">→</span>순교묘지</p>
+              </div>
+              <div class="course">
+                <h3>고무신순례길 2코스</h3>
+                <p class="sub">목포에서 섬으로 이어지는 코스</p>
+                <p class="course-line">목포 북교동교회<span class="arw">→</span>임자 진리교회<span class="arw">→</span>증동리교회<span class="arw">→</span>대초리교회<span class="arw">→</span>기념관<span class="arw">→</span>상정봉 기도처<span class="arw">→</span>순교묘지</p>
+              </div>
+            </div>
+            <p class="src">
+              <span class="s-lbl">출처</span>
+              <a href="https://k-pilgrimageroad.org/" target="_blank" rel="noopener">한국순례길 신안지부</a>
+              <a href="http://www.mjk1004.org/sub1_4.asp" target="_blank" rel="noopener">기념관 공식 홈페이지 순례코스 안내</a>
+              <span class="s-date">접속일 2026-12-11</span>
             </p>
-          </article>
-          <article class="course-card" style="margin-top:14px">
-            <h3>고무신순례길 2코스</h3>
-            <p class="sub">목포에서 섬으로 이어지는 코스</p>
-            <p class="course-line">
-              <span class="hop"><span class="stop">목포 북교동교회</span><span class="arw">→</span></span>
-              <span class="hop"><span class="stop">임자 진리교회</span><span class="arw">→</span></span>
-              <span class="hop"><span class="stop">증동리교회</span><span class="arw">→</span></span>
-              <span class="hop"><span class="stop">대초리교회</span><span class="arw">→</span></span>
-              <span class="hop"><span class="stop">기념관</span><span class="arw">→</span></span>
-              <span class="hop"><span class="stop">상정봉 기도처</span><span class="arw">→</span></span>
-              <span class="hop"><span class="stop">순교묘지</span></span>
-            </p>
-          </article>
-          <p class="muted" style="margin-top:10px;font-size:12.5px">출처: 한국순례길 신안지부, 기념관 공식 홈페이지 순례코스 안내</p>
+          </div>
         </div>
-      </div>
 
-      <div class="split" style="margin-top:22px">
-        <figure class="photo reveal" style="margin:0">
+        <figure class="figure course-map reveal">
           <img src="assets/img/course-map.jpg" alt="증도 순례코스 안내 지도. 기념관, 증동리교회, 순교지, 짱뚱어다리, 노두길의 위치가 표시되어 있다." width="915" height="1122" loading="lazy" decoding="async">
-          <figcaption>기념관 공식 홈페이지 순례코스 안내 지도 · 지도에 표시된 운영 시간은 옛 기준이므로 위 관람 시간을 따르세요.</figcaption>
+          <figcaption>
+            기념관 공식 홈페이지 순례코스 안내 지도 (출처: 문준경 전도사 순교기념관 공식 홈페이지, 접속일: 2026-12-11)
+            <span class="cap-note">지도에 표시된 운영 시간은 옛 기준이므로 위 관람 시간을 따르세요.</span>
+          </figcaption>
         </figure>
-
-        <article class="card reveal">
-          <h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 10h16M8 20v-3M16 20v-3"/><circle cx="8" cy="13.5" r="1"/></svg></span>증도 공영버스</h3>
-          <p>지도터미널에서 증도 안을 도는 공영버스가 다닙니다. 아래는 <strong>증도-2</strong> 노선의 게시된 시각입니다.</p>
-          <table class="bus-table">
-            <caption>신안군 증도면 공영버스 안내 (2026-06-08 갱신)</caption>
-            <thead>
-              <tr><th scope="col">정류장</th><th scope="col">출발 시각</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">지도터미널 출발</th><td class="times">08:40 · 12:40 · 17:10</td></tr>
-              <tr><th scope="row">증도복지센터</th><td class="times">09:10 · 13:03 · 17:37</td></tr>
-              <tr><th scope="row">오산 정류장</th><td class="times">09:14 · 13:07 · 17:41</td></tr>
-            </tbody>
-          </table>
-          <div class="callout">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-            <span>환승 지점과 당일 운행은 달라질 수 있습니다. <strong>증도면 총무팀 061-240-3524</strong> 또는 신안군 대중교통 안내에서 확인해 주세요.</span>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
-            <a class="btn btn-line" style="font-size:13.5px;padding:10px 15px;min-height:42px" href="https://www.shinan.go.kr/home/www/about/village_info/village_info_03/village_info_03_05/page.wscms" target="_blank" rel="noopener">증도면 공영버스 시간표</a>
-            <a class="btn btn-line" style="font-size:13.5px;padding:10px 15px;min-height:42px" href="https://www.shinan.go.kr/home/tour/traffic/traffic_03/page.wscms" target="_blank" rel="noopener">신안군 대중교통</a>
-          </div>
-        </article>
       </div>
     </div>
   </section>
@@ -508,59 +490,73 @@
   <!-- ============ 05 오시는 길 ============ -->
   <section class="section" id="directions" aria-labelledby="dir-h">
     <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow"><span class="num">05</span> 오시는 길</p>
+      <div class="head reveal">
+        <p class="label"><span class="label-no">05</span><span>오시는 길</span><span class="label-line" aria-hidden="true"></span></p>
         <h2 id="dir-h">증도로 들어오는 길</h2>
-        <p class="section-lead">목포에서 지도읍을 거쳐 증도대교를 건너면 됩니다. 대중교통은 배 시간이 아니라 버스 시간에 맞춰 움직이니, 출발 전에 한 번 더 확인하세요.</p>
+        <p class="lead">목포에서 지도읍을 거쳐 증도대교를 건너면 됩니다. 대중교통은 배 시간이 아니라 버스 시간에 맞춰 움직이니, 출발 전에 한 번 더 확인하세요.</p>
       </div>
 
-      <div class="split">
+      <div class="dirs">
         <div class="reveal">
-          <div class="addr">
-            <p class="lbl">주소</p>
-            <p class="road">전남 신안군 증도면<br>문준경길 234</p>
-            <p class="sub">증동리 1817 · 우편번호 58807 · 증도초등학교 옆</p>
-            <button class="copy" id="copyAddr" type="button">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
-              <span>주소 복사</span>
-            </button>
-          </div>
+          <p class="addr-big">전남 신안군 증도면<br>문준경길 234</p>
+          <p class="addr-sub">증동리 1817 · 우편번호 58807 · 증도초등학교 옆</p>
+
+          <dl class="deflist">
+            <div><dt>대표 전화</dt><dd><a href="tel:061-271-3455">061-271-3455</a></dd></div>
+            <div><dt>팩스</dt><dd>061-271-3454</dd></div>
+            <div><dt>좌표</dt><dd>35.002434, 126.135364</dd></div>
+            <div><dt>주차</dt><dd>무료</dd></div>
+          </dl>
+
           <div class="map-btns">
-            <a class="map-btn naver" href="https://map.naver.com/p/search/%EB%AC%B8%EC%A4%80%EA%B2%BD%20%EC%A0%84%EB%8F%84%EC%82%AC%20%EC%88%9C%EA%B5%90%EA%B8%B0%EB%85%90%EA%B4%80" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>네이버 지도</a>
-            <a class="map-btn kakao" href="https://map.kakao.com/link/to/%EB%AC%B8%EC%A4%80%EA%B2%BD%EC%A0%84%EB%8F%84%EC%82%AC%EC%88%9C%EA%B5%90%EA%B8%B0%EB%85%90%EA%B4%80,35.002434,126.135364" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>카카오맵</a>
-            <a class="map-btn google" href="https://www.google.com/maps/search/?api=1&amp;query=35.002434,126.135364" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>구글 지도</a>
+            <a class="map-btn" href="https://map.naver.com/p/search/%EB%AC%B8%EC%A4%80%EA%B2%BD%20%EC%A0%84%EB%8F%84%EC%82%AC%20%EC%88%9C%EA%B5%90%EA%B8%B0%EB%85%90%EA%B4%80" target="_blank" rel="noopener">네이버 지도</a>
+            <a class="map-btn" href="https://map.kakao.com/link/to/%EB%AC%B8%EC%A4%80%EA%B2%BD%EC%A0%84%EB%8F%84%EC%82%AC%EC%88%9C%EA%B5%90%EA%B8%B0%EB%85%90%EA%B4%80,35.002434,126.135364" target="_blank" rel="noopener">카카오맵</a>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=35.002434,126.135364" target="_blank" rel="noopener">구글 지도</a>
+            <button class="map-btn" id="copyAddr" type="button">주소 복사</button>
           </div>
-          <p class="muted" style="margin-top:10px;font-size:12.5px">좌표 35.002434, 126.135364 · 지도 앱에서 ‘문준경 전도사 순교기념관’으로 검색해도 찾을 수 있습니다.</p>
+          <p class="map-note">지도 앱에서 ‘문준경 전도사 순교기념관’으로 검색해도 찾을 수 있습니다.</p>
         </div>
 
         <div class="reveal">
-          <div class="dir-item">
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h18M5 15v3M19 15v3M4 15l2-6h12l2 6"/><circle cx="7.5" cy="12.5" r=".8"/><circle cx="16.5" cy="12.5" r=".8"/></svg></span>
+          <dl class="dl">
             <div>
-              <h4>자가용</h4>
-              <p>서해안고속도로 → 북무안IC → 현경 → 해제 → 지도읍 → 증도. 일반국도로 약 40km입니다. 기념관 주차장은 무료입니다.</p>
-              <p class="muted" style="font-size:12.5px;margin-top:4px">경로 안내는 관광공사 자료(2013년 갱신) 기준입니다.</p>
+              <dt>자가용</dt>
+              <dd>서해안고속도로 → 북무안IC → 현경 → 해제 → 지도읍 → 증도. 일반국도로 약 40km입니다. 기념관 주차장은 무료입니다.
+                <span class="note">경로 안내는 관광공사 자료(2013년 갱신) 기준입니다.</span>
+              </dd>
             </div>
-          </div>
-          <div class="dir-item">
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 11h14M9 20l2-4M15 20l-2-4"/></svg></span>
             <div>
-              <h4>KTX·SRT</h4>
-              <p>광주송정역이나 목포역에서 내려 지도행 버스로 갈아타고, 지도터미널에서 증도면 공영버스를 이용합니다.</p>
+              <dt>KTX · SRT</dt>
+              <dd>광주송정역이나 목포역에서 내려 지도행 버스로 갈아타고, 지도터미널에서 증도면 공영버스를 이용합니다.</dd>
             </div>
-          </div>
-          <div class="dir-item">
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 10h16M8 20v-3M16 20v-3"/><circle cx="8" cy="13.5" r="1"/></svg></span>
             <div>
-              <h4>버스</h4>
-              <p>지도터미널에서 증도면 공영버스(증도 노선)로 증도복지센터·오산 정류장 방면으로 이동합니다. 시각은 위 <a href="#course" style="font-weight:700;text-decoration:underline;text-underline-offset:2px">순례길 코스</a>의 시간표를 참고하세요.</p>
+              <dt>버스</dt>
+              <dd>지도터미널에서 증도면 공영버스(증도 노선)로 증도복지센터·오산 정류장 방면으로 이동합니다. 시각은 아래 시간표를 참고하세요.</dd>
             </div>
-          </div>
-          <div class="dir-item">
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
             <div>
-              <h4>문의</h4>
-              <p>관람·생활관·단체 문의는 <a href="tel:061-271-3455" style="font-weight:700;text-decoration:underline;text-underline-offset:2px">061-271-3455</a> (팩스 061-271-3454), 증도면 공영버스 문의는 <a href="tel:061-240-3524" style="font-weight:700;text-decoration:underline;text-underline-offset:2px">061-240-3524</a>입니다.</p>
+              <dt>문의</dt>
+              <dd>관람·생활관·단체 문의는 <a href="tel:061-271-3455">061-271-3455</a>, 증도면 공영버스 문의는 <a href="tel:061-240-3524">061-240-3524</a>입니다.</dd>
+            </div>
+          </dl>
+
+          <div class="table-block">
+            <h3 class="subhead">증도 공영버스</h3>
+            <p style="margin:0 0 14px;font-size:.9rem">지도터미널에서 증도 안을 도는 공영버스가 다닙니다. 아래는 <strong>증도-2</strong> 노선의 게시된 시각입니다.</p>
+            <table class="table">
+              <caption>신안군 증도면 공영버스 안내 (2026-06-08 갱신)</caption>
+              <thead>
+                <tr><th scope="col">정류장</th><th scope="col">출발 시각</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">지도터미널 출발</th><td class="times">08:40 · 12:40 · 17:10</td></tr>
+                <tr><th scope="row">증도복지센터</th><td class="times">09:10 · 13:03 · 17:37</td></tr>
+                <tr><th scope="row">오산 정류장</th><td class="times">09:14 · 13:07 · 17:41</td></tr>
+              </tbody>
+            </table>
+            <p class="after-facts">환승 지점과 당일 운행은 달라질 수 있습니다. <strong>증도면 총무팀 061-240-3524</strong> 또는 신안군 대중교통 안내에서 확인해 주세요.</p>
+            <div class="table-links">
+              <a class="btn btn-line btn-sm" href="https://www.shinan.go.kr/home/www/about/village_info/village_info_03/village_info_03_05/page.wscms" target="_blank" rel="noopener">증도면 공영버스 시간표</a>
+              <a class="btn btn-line btn-sm" href="https://www.shinan.go.kr/home/tour/traffic/traffic_03/page.wscms" target="_blank" rel="noopener">신안군 대중교통</a>
             </div>
           </div>
         </div>
@@ -574,14 +570,13 @@
     <div class="cols">
       <div>
         <p class="brandline">
-          <span class="mark" style="width:26px;height:26px;border-radius:8px;background:var(--ink);display:grid;place-items:center" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#F3ECE0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9"/><path d="M12 9c0-3 2-5 5-5 0 3-2 5-5 5Z"/><path d="M12 12c0-3-2-5-5-5 0 3 2 5 5 5Z"/><path d="M12 16c0-3 2-5 5-5 0 3-2 5-5 5Z"/></svg>
-          </span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9"/><path d="M12 9c0-3 2-5 5-5 0 3-2 5-5 5Z"/><path d="M12 12c0-3-2-5-5-5 0 3 2 5 5 5Z"/><path d="M12 16c0-3 2-5 5-5 0 3-2 5-5 5Z"/></svg>
           문준경 전도사 순교기념관
         </p>
         <p>이 페이지는 순례자와 방문자를 위해 공개된 공식·공공 자료를 정리한 <strong>방문자 안내용</strong> 페이지입니다. 기념관의 공식 홈페이지는 <a href="http://www.mjk1004.org" target="_blank" rel="noopener">mjk1004.org</a>이고, 관람 시간과 휴관일은 바뀔 수 있으니 방문 전 기념관(<a href="tel:061-271-3455">061-271-3455</a>)으로 확인해 주세요.</p>
-        <p class="small">사진: 기념관 외벽 사진·순례코스 지도 — 문준경 전도사 순교기념관 공식 홈페이지, 동상 사진 — 한국관광공사. 사진 저작권은 각 제공 기관에 있습니다.</p>
-        <p class="small">최종 정리 2026년 12월 10일 · v1.0</p>
+        <p class="small">이 페이지의 서술은 공개 자료를 정리한 것으로, 집필자의 견해이며 기관의 공식 입장과 다를 수 있습니다.</p>
+        <p class="small">사진: 기념관 입구의 문준경 전도사 동상 — 한국관광공사 · 기념관 외벽, 순례코스 지도 — 문준경 전도사 순교기념관 공식 홈페이지 · 외관·전시 장면 — 신안군 문화관광. 사진 저작권은 각 제공 기관에 있습니다. (접속일: 2026-12-11)</p>
+        <p class="small">최종 정리 2026년 12월 11일 · v2.0</p>
         <a class="top-link" href="#top">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
           맨 위로
@@ -602,6 +597,13 @@
     </div>
   </div>
 </footer>
+
+<!-- 모바일 하단 고정 탭 -->
+<nav class="tabbar" aria-label="빠른 이동">
+  <a href="#visit" data-tab="visit" aria-current="true">관람 안내</a>
+  <a href="#directions" data-tab="directions">오시는 길</a>
+  <a href="tel:061-271-3455">전화</a>
+</nav>
 
 <button class="to-top" id="toTop" type="button" aria-label="맨 위로">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>

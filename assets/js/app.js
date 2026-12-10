@@ -1,8 +1,10 @@
 /* ============================================================
-   문준경 전도사 순교기념관 — 방문자 안내 웹앱
-   - 오늘의 관람 상태 계산
-   - 상단 내비게이션 활성 표시 / 부드러운 이동
-   - 스크롤 등장 효과, 주소 복사, 맨 위로
+   문준경 전도사 순교기념관 — 방문자 안내 웹앱  v2.0
+   - 오늘의 관람 상태(한 줄 문장)
+   - 상단 내비게이션 · 하단 탭 활성 표시
+   - 모바일 전체화면 메뉴
+   - 접근성 설정(글자 크기 3단 · 고대비) 저장
+   - 전시 층 탭, 스크롤 등장, 주소 복사, 맨 위로
    - PWA 서비스 워커 등록
    ============================================================ */
 (function () {
@@ -24,6 +26,7 @@
 
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
   function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function minuteText(mins) { return pad(Math.floor(mins / 60)) + ':' + pad(mins % 60); }
 
   function holidayOf(d) {
     var key = ymd(d);
@@ -34,13 +37,13 @@
 
   function hoursOf(d) {
     var m = d.getMonth() + 1;
-    if (m >= 3 && m <= 10) return { season: '하절기', open: 9 * 60 + 30, close: 17 * 60 + 30, text: '09:30 – 17:30' };
-    return { season: '동절기', open: 9 * 60 + 30, close: 17 * 60, text: '09:30 – 17:00' };
+    if (m >= 3 && m <= 10) return { season: 'summer', open: 9 * 60 + 30, close: 17 * 60 + 30, text: '09:30 – 17:30' };
+    return { season: 'winter', open: 9 * 60 + 30, close: 17 * 60, text: '09:30 – 17:00' };
   }
 
   function isClosed(d) { return d.getDay() === 0 || !!holidayOf(d); }
 
-  function label(d) {
+  function dayLabel(d) {
     return (d.getMonth() + 1) + '월 ' + d.getDate() + '일(' + DAY_NAMES[d.getDay()] + ')';
   }
 
@@ -52,110 +55,82 @@
     return null;
   }
 
-  function minuteText(mins) {
-    return pad(Math.floor(mins / 60)) + ':' + pad(mins % 60);
-  }
-
   function renderStatus() {
-    var titleEl = document.getElementById('statusTitle');
-    var subEl = document.getElementById('statusSub');
-    var hoursEl = document.getElementById('statusHours');
+    var textEl = document.getElementById('todayStatus');
+    var dotEl = document.getElementById('todayDot');
     var noteEl = document.getElementById('statusNote');
-    var dotEl = document.getElementById('statusDot');
-    var labelEl = document.getElementById('statusHoursLabel');
-    if (!titleEl) return;
+    if (!textEl) return;
 
     var now = new Date();
     var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     var mins = now.getHours() * 60 + now.getMinutes();
     var h = hoursOf(today);
     var closed = isClosed(today);
-    var next = nextOpenFrom(today);
     var holidayName = holidayOf(today);
-
-    var dotClass = 'status-dot';
-    var title, sub;
+    var text, dot = '';
 
     if (closed) {
-      dotClass += ' closed';
-      title = holidayName ? ('오늘은 ' + holidayName + '이라 휴관합니다') : '오늘은 주일이라 휴관합니다';
-      if (next) {
-        var nh = hoursOf(next);
-        sub = '다음 관람은 <strong>' + label(next) + ' ' + minuteText(nh.open) + '</strong>부터입니다.';
-      } else {
-        sub = '휴관일입니다. 관람 시간은 기념관에 확인해 주세요.';
-      }
-      if (hoursEl) hoursEl.textContent = next ? (label(next) + ' ' + hoursOf(next).text) : '휴관';
-      if (labelEl) labelEl.textContent = '다음 운영';
+      dot = ' is-closed';
+      var nx = nextOpenFrom(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1));
+      text = holidayName ? '오늘은 ' + holidayName + '이라 휴관합니다' : '오늘은 주일이라 휴관합니다';
+      if (nx) text += ' · 다음 관람 ' + dayLabel(nx) + ' ' + minuteText(hoursOf(nx).open);
     } else if (mins < h.open) {
-      dotClass += ' wait';
-      title = '오늘 ' + minuteText(h.open) + '에 문을 엽니다';
-      sub = h.season + ' 운영 · <strong>' + h.text + '</strong> · 입장료와 주차는 무료입니다.';
-      if (hoursEl) hoursEl.textContent = h.text;
-      if (labelEl) labelEl.textContent = '오늘 운영 시간';
+      dot = ' is-wait';
+      text = '오늘 ' + minuteText(h.open) + ' 개관 · ' + minuteText(h.close) + ' 종료';
     } else if (mins < h.close) {
-      title = '지금 관람할 수 있습니다';
+      text = '오늘은 관람 중 · ' + minuteText(h.close) + ' 종료';
       var left = h.close - mins;
-      sub = '<strong>' + minuteText(h.close) + '</strong>에 마감합니다' +
-        (left <= 60 ? ' · 약 ' + left + '분 남았습니다.' : ' · 입장료와 주차는 무료입니다.');
-      if (hoursEl) hoursEl.textContent = h.text;
-      if (labelEl) labelEl.textContent = '오늘 운영 시간';
+      if (left <= 60) text += ' (약 ' + left + '분 남음)';
     } else {
-      dotClass += ' wait';
-      title = '오늘 관람이 끝났습니다';
-      // 오늘은 이미 끝났으므로 내일부터 다음 개관일을 찾는다.
-      var n2 = nextOpenFrom(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1));
-      if (n2) {
-        var h2 = hoursOf(n2);
-        sub = '다음 관람은 <strong>' + label(n2) + ' ' + minuteText(h2.open) + '</strong>부터입니다.';
-        if (hoursEl) hoursEl.textContent = label(n2) + ' ' + h2.text;
-      } else {
-        sub = '관람 시간은 기념관에 확인해 주세요.';
-      }
-      if (labelEl) labelEl.textContent = '다음 운영';
+      dot = ' is-wait';
+      var n2 = nextOpenFrom(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1));
+      text = '오늘 관람이 끝났습니다';
+      if (n2) text += ' · 다음 관람 ' + dayLabel(n2) + ' ' + minuteText(hoursOf(n2).open);
     }
 
-    titleEl.textContent = title;
-    subEl.innerHTML = sub;
-    dotEl.className = dotClass;
+    textEl.textContent = text;
+    if (dotEl) dotEl.className = 'today-dot' + dot;
 
     if (noteEl) {
-      noteEl.innerHTML = '휴관일은 주일(일요일)과 신정·설날 당일·추석 당일·성탄절입니다. ' +
-        '안내는 ' + (now.getMonth() + 1) + '월 ' + now.getDate() + '일 ' +
-        minuteText(mins) + ' 기준이며, 방문 전 <a href="tel:061-271-3455">061-271-3455</a>로 확인하시길 권합니다.';
+      noteEl.innerHTML = '안내는 ' + (now.getMonth() + 1) + '월 ' + now.getDate() + '일 ' + minuteText(mins) + ' 기준 · ' +
+        '휴관일은 주일(일요일)과 신정·설날 당일·추석 당일·성탄절입니다 · ' +
+        '방문 전 <a href="tel:061-271-3455">061-271-3455</a>로 확인하시길 권합니다.';
     }
 
-    // 현재 계절 강조
-    var season = (now.getMonth() + 1 >= 3 && now.getMonth() + 1 <= 10) ? 'summer' : 'winter';
-    var rows = document.querySelectorAll('#hoursBox .hours-row');
+    // 지금 계절의 관람 시간 강조
+    var season = hoursOf(now).season;
+    var rows = document.querySelectorAll('#hoursBox .hr');
     for (var i = 0; i < rows.length; i++) {
-      rows[i].classList.toggle('now', rows[i].getAttribute('data-season') === season);
+      rows[i].classList.toggle('is-now', rows[i].getAttribute('data-season') === season);
     }
   }
 
-  /* ---------- 2. 상단 내비게이션 ---------- */
+  /* ---------- 2. 내비게이션 · 하단 탭 활성 표시 ---------- */
 
   function initNav() {
-    var links = Array.prototype.slice.call(document.querySelectorAll('.nav-link'));
-    var sections = links.map(function (a) {
-      return document.querySelector(a.getAttribute('href'));
-    }).filter(Boolean);
-    var navScroll = document.querySelector('.nav-scroll');
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-link'));
+    var tabLinks = Array.prototype.slice.call(document.querySelectorAll('.tabbar a[data-tab]'));
+    var ids = ['visit', 'story', 'exhibit', 'course', 'directions'];
+    var sections = ids.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    var navMenu = document.querySelector('.nav-menu');
 
     function setActive(id) {
-      links.forEach(function (a) {
-        var on = a.getAttribute('href') === '#' + id;
-        if (on) { a.setAttribute('aria-current', 'true'); } else { a.removeAttribute('aria-current'); }
-        if (on && navScroll && navScroll.scrollWidth > navScroll.clientWidth) {
-          var target = a.offsetLeft - (navScroll.clientWidth - a.offsetWidth) / 2;
-          navScroll.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
-        }
+      navLinks.forEach(function (a) {
+        if (a.getAttribute('data-nav') === id) { a.setAttribute('aria-current', 'true'); }
+        else { a.removeAttribute('aria-current'); }
       });
+      // 하단 탭: 관람 안내(visit) / 오시는 길(directions)
+      var tabId = (id === 'directions') ? 'directions' : 'visit';
+      tabLinks.forEach(function (a) {
+        if (a.getAttribute('data-tab') === tabId) { a.setAttribute('aria-current', 'true'); }
+        else { a.removeAttribute('aria-current'); }
+      });
+      if (navMenu) { /* 데스크톱 메뉴는 밑줄만 바뀐다 */ }
     }
 
     function onScroll() {
-      var y = window.scrollY + 140;
-      var current = null;
+      var y = window.scrollY + 160;
+      var current = sections[0];
       for (var i = 0; i < sections.length; i++) {
         if (sections[i].offsetTop <= y) current = sections[i];
       }
@@ -175,67 +150,176 @@
     onScroll();
   }
 
-  /* ---------- 3. 스크롤 등장 ---------- */
+  /* ---------- 3. 모바일 전체화면 메뉴 ---------- */
+
+  function initMenu() {
+    var menu = document.getElementById('menu');
+    var openBtn = document.getElementById('menuBtn');
+    var closeBtn = document.getElementById('menuClose');
+    if (!menu || !openBtn) return;
+
+    function open() {
+      menu.classList.add('is-open');
+      menu.setAttribute('aria-hidden', 'false');
+      openBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+      if (closeBtn) closeBtn.focus();
+    }
+    function close() {
+      menu.classList.remove('is-open');
+      menu.setAttribute('aria-hidden', 'true');
+      openBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+      openBtn.focus();
+    }
+
+    openBtn.addEventListener('click', open);
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    Array.prototype.forEach.call(menu.querySelectorAll('.menu-list a'), function (a) {
+      a.addEventListener('click', function () {
+        document.body.style.overflow = '';
+        menu.classList.remove('is-open');
+        menu.setAttribute('aria-hidden', 'true');
+        openBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menu.classList.contains('is-open')) close();
+    });
+  }
+
+  /* ---------- 4. 접근성: 글자 크기 · 고대비 ---------- */
+
+  var FS_KEY = 'mjk-fs';
+  var HC_KEY = 'mjk-contrast';
+
+  function initA11y() {
+    var fsButtons = Array.prototype.slice.call(document.querySelectorAll('.fs-btn'));
+    var hcButtons = Array.prototype.slice.call(document.querySelectorAll('.hc-btn'));
+
+    function applyFs(value) {
+      var v = (value === '112' || value === '125') ? value : '100';
+      document.documentElement.setAttribute('data-fs', v);
+      fsButtons.forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-fs') === v ? 'true' : 'false');
+      });
+      try { localStorage.setItem(FS_KEY, v); } catch (e) {}
+    }
+
+    function applyHc(on) {
+      document.documentElement.classList.toggle('contrast', !!on);
+      hcButtons.forEach(function (b) {
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      try { localStorage.setItem(HC_KEY, on ? '1' : '0'); } catch (e) {}
+    }
+
+    fsButtons.forEach(function (b) {
+      b.addEventListener('click', function () { applyFs(b.getAttribute('data-fs')); });
+    });
+    hcButtons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        applyHc(!document.documentElement.classList.contains('contrast'));
+      });
+    });
+
+    var savedFs = null, savedHc = null;
+    try {
+      savedFs = localStorage.getItem(FS_KEY);
+      savedHc = localStorage.getItem(HC_KEY);
+    } catch (e) {}
+    applyFs(savedFs || '100');
+    applyHc(savedHc === '1');
+  }
+
+  /* ---------- 5. 전시 층 탭 ---------- */
+
+  function initTabs() {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+    if (!tabs.length) return;
+
+    function select(tab) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.setAttribute('tabindex', on ? '0' : '-1');
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        if (panel) panel.classList.toggle('is-active', on);
+      });
+    }
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { select(tab); });
+      tab.addEventListener('keydown', function (e) {
+        var next = null;
+        if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+        if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (e.key === 'Home') next = tabs[0];
+        if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) { e.preventDefault(); next.focus(); select(next); }
+      });
+    });
+  }
+
+  /* ---------- 6. 스크롤 등장 ---------- */
 
   function initReveal() {
-    var items = document.querySelectorAll('.reveal');
+    var items = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
     if (!('IntersectionObserver' in window)) {
-      items.forEach(function (el) { el.classList.add('in'); });
+      items.forEach(function (el) { el.classList.add('is-in'); });
       return;
     }
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) {
-          e.target.classList.add('in');
+          e.target.classList.add('is-in');
           io.unobserve(e.target);
         }
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
     items.forEach(function (el) { io.observe(el); });
   }
 
-  /* ---------- 4. 주소 복사 · 맨 위로 ---------- */
+  /* ---------- 7. 주소 복사 · 맨 위로 ---------- */
 
   function showToast(msg) {
     var t = document.getElementById('toast');
     if (!t) return;
     t.textContent = msg;
-    t.classList.add('show');
+    t.classList.add('is-shown');
     clearTimeout(showToast._tm);
-    showToast._tm = setTimeout(function () { t.classList.remove('show'); }, 2200);
+    showToast._tm = setTimeout(function () { t.classList.remove('is-shown'); }, 2200);
   }
 
   function initCopy() {
     var btn = document.getElementById('copyAddr');
     if (!btn) return;
     var addr = '전남 신안군 증도면 문준경길 234';
+
+    function done() {
+      var before = btn.textContent;
+      btn.textContent = '복사됨';
+      showToast('주소를 복사했습니다');
+      setTimeout(function () { btn.textContent = before; }, 2400);
+    }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = addr;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch (e) { showToast('주소: ' + addr); }
+      document.body.removeChild(ta);
+    }
+
     btn.addEventListener('click', function () {
-      function done() {
-        btn.classList.add('done');
-        var span = btn.querySelector('span');
-        if (span) span.textContent = '복사됨';
-        showToast('주소를 복사했습니다');
-        setTimeout(function () {
-          btn.classList.remove('done');
-          if (span) span.textContent = '주소 복사';
-        }, 2400);
-      }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(addr).then(done).catch(fallback);
       } else {
         fallback();
-      }
-      function fallback() {
-        var ta = document.createElement('textarea');
-        ta.value = addr;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.top = '-1000px';
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); done(); }
-        catch (e) { showToast('주소: ' + addr); }
-        document.body.removeChild(ta);
       }
     });
   }
@@ -244,27 +328,30 @@
     var btn = document.getElementById('toTop');
     if (!btn) return;
     window.addEventListener('scroll', function () {
-      btn.classList.toggle('show', window.scrollY > 700);
+      btn.classList.toggle('is-shown', window.scrollY > 700);
     }, { passive: true });
     btn.addEventListener('click', function () {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
 
-  /* ---------- 5. 이미지 로드 실패 대체 ---------- */
+  /* ---------- 8. 이미지 로드 실패 대체 ---------- */
 
   function initImages() {
-    var imgs = document.querySelectorAll('.photo img, .hero-media img');
-    Array.prototype.forEach.call(imgs, function (img) {
+    var imgs = Array.prototype.slice.call(document.querySelectorAll('.figure img, .hero-img'));
+    imgs.forEach(function (img) {
       img.addEventListener('error', function () {
-        img.style.display = 'none';
-        var box = img.closest('.photo') || img.closest('.hero-media');
-        if (box) box.classList.add('img-fallback');
+        img.style.visibility = 'hidden';
+        var fig = img.closest('.figure');
+        if (fig) {
+          var cap = fig.querySelector('figcaption');
+          if (cap) cap.textContent = '사진을 불러오지 못했습니다. (출처: ' + cap.textContent + ')';
+        }
       });
     });
   }
 
-  /* ---------- 6. 서비스 워커 ---------- */
+  /* ---------- 9. 서비스 워커 ---------- */
 
   function initSW() {
     if (!('serviceWorker' in navigator)) return;
@@ -279,6 +366,9 @@
     renderStatus();
     setInterval(renderStatus, 60 * 1000);
     initNav();
+    initMenu();
+    initA11y();
+    initTabs();
     initReveal();
     initCopy();
     initTop();

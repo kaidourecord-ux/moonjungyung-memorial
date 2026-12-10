@@ -1,14 +1,15 @@
 /* 문준경 전도사 순교기념관 — 방문자 안내
    오프라인에서도 열리도록 앱 화면을 캐시합니다. */
-const CACHE = 'mjk-memorial-v1';
+const CACHE = 'mjk-memorial-v2';
 const ASSETS = [
   './',
   './index.html',
   './assets/css/style.css',
   './assets/js/app.js',
-  './assets/img/hero-mobile.jpg',
-  './assets/img/hero-wide.jpg',
   './assets/img/statue.jpg',
+  './assets/img/hero-wide.jpg',
+  './assets/img/hero-mobile.jpg',
+  './assets/img/exterior-collage.jpg',
   './assets/img/course-map.jpg',
   './assets/img/icon-192.png',
   './assets/img/icon-512.png',

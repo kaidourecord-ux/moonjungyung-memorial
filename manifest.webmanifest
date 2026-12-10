@@ -8,9 +8,13 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#FAF6EE",
-  "theme_color": "#1E2A38",
-  "categories": ["travel", "education", "reference"],
+  "background_color": "#FBFAF7",
+  "theme_color": "#141414",
+  "categories": [
+    "travel",
+    "education",
+    "reference"
+  ],
   "icons": [
     {
       "src": "assets/img/icon-192.png",
