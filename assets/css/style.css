@@ -266,10 +266,6 @@ hr{border:0;border-top:1px solid var(--line-2);margin:0}
   padding:0 20px 40px;
 }
 @media(min-width:760px){.hero-body{padding:0 40px 64px}}
-.hero-label{
-  margin:0 0 16px;font-size:.7rem;font-weight:600;
-  letter-spacing:.18em;color:#E6DFD4;
-}
 .hero h1{
   margin:0 0 14px;
   font-family:var(--serif);font-weight:500;
@@ -330,11 +326,8 @@ hr{border:0;border-top:1px solid var(--line-2);margin:0}
 }
 .band-num-sm{font-size:1.02rem;line-height:1.45;letter-spacing:-.01em}
 .band-sub{margin:7px 0 0;font-size:.76rem;color:var(--ink-3);line-height:1.6}
-.visit-note{
-  margin:0;padding:11px 0 16px;border-top:1px solid var(--line-2);
-  font-size:.74rem;color:var(--ink-3);line-height:1.7;
-}
-.visit-note a{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.band-sub a{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.band-sub a:hover{color:var(--ink)}
 
 /* ============================================================
    섹션 공통
@@ -392,12 +385,6 @@ h2{
   font-size:.78rem;font-weight:400;color:var(--ink-3);line-height:1.72;
 }
 .fact-note a{color:var(--ink-2);font-weight:500}
-.hours-inline{display:grid;gap:3px}
-.hr{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
-.hr-l{font-size:.78rem;font-weight:500;color:var(--ink-3);min-width:6.4rem}
-.hr-v{font-size:1.02rem;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:var(--ink)}
-.hr.is-now .hr-l{color:var(--ink)}
-.hr.is-now .hr-l::after{content:" · 현재";color:var(--accent);font-weight:600}
 .after-facts{margin:18px 0 0;font-size:.82rem;color:var(--ink-3);line-height:1.75}
 .after-facts a{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
 
@@ -725,7 +712,7 @@ html.contrast .dl a{color:var(--ink-2)}
   .hero{min-height:auto;color:#000;background:#fff}
   .hero-img,.hero::after,.hero-credit{display:none}
   .hero-body{padding:0}
-  .hero h1,.hero-sub,.hero-label{color:#000}
+  .hero h1,.hero-sub{color:#000}
   .section{padding:24px 0;page-break-inside:avoid}
   .reveal{opacity:1;transform:none}
   .footer{background:#fff;color:#000}

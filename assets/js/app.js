@@ -58,7 +58,6 @@
   function renderStatus() {
     var textEl = document.getElementById('todayStatus');
     var dotEl = document.getElementById('todayDot');
-    var noteEl = document.getElementById('statusNote');
     if (!textEl) return;
 
     var now = new Date();
@@ -91,15 +90,10 @@
     textEl.textContent = text;
     if (dotEl) dotEl.className = 'today-dot' + dot;
 
-    if (noteEl) {
-      noteEl.innerHTML = '안내는 ' + (now.getMonth() + 1) + '월 ' + now.getDate() + '일 ' + minuteText(mins) + ' 기준 · ' +
-        '휴관일은 주일(일요일)과 신정·설날 당일·추석 당일·성탄절입니다 · ' +
-        '방문 전 <a href="tel:061-271-3455">061-271-3455</a>로 확인하시길 권합니다.';
-    }
-
-    // 지금 계절의 관람 시간 강조
+    // 지금 계절의 관람 시간 강조 (요소가 있으면)
     var season = hoursOf(now).season;
     var rows = document.querySelectorAll('#hoursBox .hr');
+    if (!rows.length) return;
     for (var i = 0; i < rows.length; i++) {
       rows[i].classList.toggle('is-now', rows[i].getAttribute('data-season') === season);
     }
