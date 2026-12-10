@@ -1,6 +1,6 @@
 /* 문준경 전도사 순교기념관 — 방문자 안내
    오프라인에서도 열리도록 앱 화면을 캐시합니다. */
-const CACHE = 'mjk-memorial-v3';
+const CACHE = 'mjk-memorial-v4';
 const ASSETS = [
   './',
   './index.html',
