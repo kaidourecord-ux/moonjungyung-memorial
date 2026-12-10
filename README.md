@@ -19,7 +19,7 @@
 
 ## 기술
 
-- 정적 HTML/CSS/JS (빌드 없음). GitHub Pages `main` 브랜치 루트에서 배포.
+- 정적 HTML/CSS/JS (빌드 없음). GitHub Pages의 `gh-pages` 브랜치 루트(legacy 빌드)에서 서빙됩니다. 원본 이력은 `main`, 공개본은 `main`과 같은 내용을 담은 `gh-pages`입니다(연결 토큰에 Pages API 권한이 없어 소스를 `main`으로 바꿀 수 없음).
 - 모바일 390px 기준 최적화, 데스크톱 1280px 대응. 최대 폭 1180px.
 - **타이포**: 제목 `Noto Serif KR`(500), 본문 `Pretendard`(17px / 모바일 16.5px, 행간 1.88). 웹폰트가 없으면 기기 기본 서체로 표시.
 - **접근성(60대 방문객)**: 헤더·메뉴의 글자 크기 3단(100 / 112 / 125%)과 고대비 토글, `localStorage` 저장. 본문 대비 10.9:1, 보조 라벨 4.9:1(WCAG AA 이상). `focus-visible`, 본문 바로가기, `prefers-reduced-motion` 유지.
