@@ -251,7 +251,20 @@
     });
   }
 
-  /* ---------- 5. 서비스 워커 ---------- */
+  /* ---------- 5. 이미지 로드 실패 대체 ---------- */
+
+  function initImages() {
+    var imgs = document.querySelectorAll('.photo img, .hero-media img');
+    Array.prototype.forEach.call(imgs, function (img) {
+      img.addEventListener('error', function () {
+        img.style.display = 'none';
+        var box = img.closest('.photo') || img.closest('.hero-media');
+        if (box) box.classList.add('img-fallback');
+      });
+    });
+  }
+
+  /* ---------- 6. 서비스 워커 ---------- */
 
   function initSW() {
     if (!('serviceWorker' in navigator)) return;
@@ -269,6 +282,7 @@
     initReveal();
     initCopy();
     initTop();
+    initImages();
     initSW();
   }
 

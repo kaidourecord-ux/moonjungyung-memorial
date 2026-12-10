@@ -8,7 +8,7 @@
   --paper-3:#EDE3D3;
   --ink:#1E2A38;
   --ink-2:#3C4A58;
-  --ink-3:#6A7480;
+  --ink-3:#5F6A76;
   --brick:#8E4A3C;
   --brick-soft:#B9705F;
   --olive:#5B6B48;
@@ -41,10 +41,13 @@ body{
   font-size:17px;
   line-height:1.75;
   letter-spacing:-.01em;
+  word-break:keep-all;
+  overflow-wrap:break-word;
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
   overflow-x:hidden;
 }
+p,li,dd,h1,h2,h3,h4{word-break:keep-all;overflow-wrap:break-word}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit}
@@ -93,6 +96,7 @@ button{font:inherit;color:inherit}
   -webkit-overflow-scrolling:touch;
   margin-left:auto;
   mask-image:linear-gradient(to right,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%);
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%);
 }
 .nav-scroll::-webkit-scrollbar{display:none}
 .nav-link{
@@ -122,13 +126,15 @@ button{font:inherit;color:inherit}
   color:#FBF7EF;
 }
 @media(min-width:760px){
-  .hero{min-height:min(80svh,700px);display:flex;align-items:flex-end}
-  .hero-media{position:absolute;inset:0;z-index:-2;aspect-ratio:auto;max-height:none}
-  .hero-media img{object-position:center 38%}
+  .hero-media{aspect-ratio:12/5;max-height:none}
+  .hero-media img{object-position:center center}
   .hero-media::after{
-    background:linear-gradient(180deg,rgba(20,14,12,.55) 0%,rgba(20,14,12,.18) 32%,rgba(20,14,12,.35) 62%,rgba(20,14,12,.86) 100%);
+    background:linear-gradient(180deg,rgba(20,14,12,.32) 0%,rgba(20,14,12,0) 28%,rgba(36,26,23,.14) 68%,#241a17 100%);
   }
-  .hero-inner{margin:0 auto;padding:96px 32px 56px;min-height:min(80svh,700px);justify-content:flex-end}
+  .hero-inner{margin:-84px auto 0;padding:0 32px 42px}
+  .hero h1{font-size:clamp(36px,3.9vw,54px);margin-bottom:18px}
+  /* 사진에 새겨진 말씀이 크게 보이므로 데스크톱에서는 따로 적지 않는다 */
+  .hero-verse{display:none}
 }
 .hero-eyebrow{
   display:inline-flex;align-items:center;gap:8px;
@@ -226,7 +232,7 @@ button{font:inherit;color:inherit}
 .status-note a{color:var(--brick);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 
 /* ---------- sections ---------- */
-.section{padding:60px 0 8px}
+.section{padding:60px 0 8px;scroll-margin-top:calc(var(--nav-h) - 1px)}
 @media(min-width:760px){.section{padding:84px 0 10px}}
 .section + .section{border-top:1px solid var(--line-soft)}
 .section-head{margin-bottom:28px;max-width:46em}
@@ -396,7 +402,18 @@ details.disclose .body strong{color:var(--ink)}
   background:var(--paper-3);border:1px solid var(--line-soft);
   box-shadow:var(--shadow);
 }
-.photo img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.photo img{width:100%;height:auto;object-fit:cover}
+.photo.img-fallback, .hero-media.img-fallback{
+  min-height:220px;
+  background:
+    linear-gradient(135deg,rgba(142,74,60,.12),rgba(91,107,72,.16)),
+    var(--paper-3);
+  display:grid;place-items:center;
+}
+.photo.img-fallback::before, .hero-media.img-fallback::before{
+  content:"사진을 불러오지 못했습니다";
+  font-size:13px;color:var(--ink-3);padding:20px;
+}
 .photo figcaption{
   padding:10px 14px;font-size:12px;color:var(--ink-3);background:var(--white);
   border-top:1px solid var(--line-soft);
@@ -457,9 +474,10 @@ details.disclose .body strong{color:var(--ink)}
 .course-card h3{margin:0 0 4px;font-size:17px;font-weight:800;letter-spacing:-.03em}
 .course-card .sub{font-size:12.5px;color:var(--ink-3);margin:0 0 8px;font-weight:600;letter-spacing:.02em}
 .course-line{
-  display:flex;flex-wrap:wrap;align-items:center;gap:6px;
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;
   font-size:13.5px;color:var(--ink-2);font-weight:600;line-height:1.9;margin-top:10px;
 }
+.course-line .hop{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .course-line .stop{background:var(--paper-2);border:1px solid var(--line-soft);padding:4px 10px;border-radius:8px}
 .course-line .arw{color:var(--brick-soft);font-size:12px}
 
