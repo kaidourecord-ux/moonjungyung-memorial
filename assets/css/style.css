@@ -373,12 +373,6 @@ hr{border:0;border-top:1px solid var(--line-2);margin:0}
 #visit{scroll-margin-top:var(--nav-h)}
 .head{max-width:46rem;margin:0 0 36px}
 @media(min-width:760px){.head{margin-bottom:48px}}
-.label{
-  display:flex;align-items:center;gap:14px;margin:0 0 22px;
-  font-size:.7rem;font-weight:600;letter-spacing:.18em;color:var(--ink-3);
-}
-.label-no{color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:.1em}
-.label-line{flex:1;height:1px;background:var(--line)}
 h2{
   margin:0 0 16px;
   font-family:var(--serif);font-weight:700;
