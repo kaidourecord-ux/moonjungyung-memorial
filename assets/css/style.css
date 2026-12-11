@@ -373,6 +373,14 @@ hr{border:0;border-top:1px solid var(--line-2);margin:0}
 #visit{scroll-margin-top:var(--nav-h)}
 .head{max-width:46rem;margin:0 0 36px}
 @media(min-width:760px){.head{margin-bottom:48px}}
+/* 구역 머리 — 숫자·구분선 없는 스토리텔링 소제목 */
+.sec-kicker{
+  margin:0 0 9px;
+  font-family:var(--sans);font-size:.8rem;font-weight:600;
+  letter-spacing:.08em;line-height:1.5;color:var(--accent);
+  word-break:keep-all;
+}
+@media(min-width:760px){.sec-kicker{font-size:.84rem;margin-bottom:11px}}
 h2{
   margin:0 0 16px;
   font-family:var(--serif);font-weight:700;
