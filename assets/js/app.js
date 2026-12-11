@@ -1,7 +1,7 @@
 /* ============================================================
-   문준경 전도사 순교기념관 — 방문자 안내 웹앱  v2.0
+   문준경 전도사 순교기념관 — 방문자 안내 웹앱  v2.2
    - 오늘의 관람 상태(한 줄 문장)
-   - 상단 내비게이션 · 하단 탭 활성 표시
+   - 상단 내비게이션 · 따라오는 구역 내비 · 하단 탭 활성 표시
    - 모바일 전체화면 메뉴
    - 접근성 설정(글자 크기 3단 · 고대비) 저장
    - 전시 층 탭, 스크롤 등장, 주소 복사, 맨 위로
@@ -100,40 +100,92 @@
     }
   }
 
-  /* ---------- 2. 내비게이션 · 하단 탭 활성 표시 ---------- */
+  /* ---------- 2. 내비게이션 · 구역 내비 · 하단 탭 활성 표시 ---------- */
 
   function initNav() {
     var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-link'));
     var tabLinks = Array.prototype.slice.call(document.querySelectorAll('.tabbar a[data-tab]'));
-    var ids = ['visit', 'story', 'exhibit', 'course', 'directions'];
-    var sections = ids.map(function (id) { return document.getElementById(id); }).filter(Boolean);
-    var navMenu = document.querySelector('.nav-menu');
+    var chips = Array.prototype.slice.call(document.querySelectorAll('.secnav a[data-sec]'));
+    var track = document.getElementById('secnavTrack');
+
+    // 화면에 놓인 구역 순서. 관람정보 밴드(#visit)와 01 방문 안내(#info)는 한 묶음('visit')으로 본다.
+    var IDS = ['visit', 'info', 'story', 'exhibit', 'course', 'directions', 'sources'];
+    var GROUP = {
+      visit: 'visit', info: 'visit', story: 'story', exhibit: 'exhibit',
+      course: 'course', directions: 'directions', sources: 'sources'
+    };
+    var sections = IDS.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    var lastGroup = null;
+
+    function centerChip(chip) {
+      if (!track || !chip) return;
+      var max = track.scrollWidth - track.clientWidth;
+      if (max <= 1) return;
+      var left = chip.offsetLeft - (track.clientWidth - chip.offsetWidth) / 2;
+      try {
+        track.scrollTo({ left: Math.max(0, Math.min(max, left)), behavior: 'smooth' });
+      } catch (e) {
+        track.scrollLeft = Math.max(0, Math.min(max, left));
+      }
+    }
 
     function setActive(id) {
+      var g = GROUP[id] || id;
       navLinks.forEach(function (a) {
-        if (a.getAttribute('data-nav') === id) { a.setAttribute('aria-current', 'true'); }
+        if (a.getAttribute('data-nav') === g) { a.setAttribute('aria-current', 'true'); }
         else { a.removeAttribute('aria-current'); }
       });
       // 하단 탭: 관람 안내(visit) / 오시는 길(directions)
-      var tabId = (id === 'directions') ? 'directions' : 'visit';
+      var tabId = (g === 'directions' || g === 'sources') ? 'directions' : 'visit';
       tabLinks.forEach(function (a) {
         if (a.getAttribute('data-tab') === tabId) { a.setAttribute('aria-current', 'true'); }
         else { a.removeAttribute('aria-current'); }
       });
-      if (navMenu) { /* 데스크톱 메뉴는 밑줄만 바뀐다 */ }
+      // 따라오는 구역 내비
+      var activeChip = null;
+      chips.forEach(function (a) {
+        var on = a.getAttribute('data-sec') === g;
+        if (on) { a.setAttribute('aria-current', 'true'); activeChip = a; }
+        else { a.removeAttribute('aria-current'); }
+      });
+      if (g !== lastGroup) {
+        lastGroup = g;
+        centerChip(activeChip);
+      }
+    }
+
+    // 고정된 헤더·구역 내비의 높이를 더한 기준선
+    function stickLine() {
+      var line = 14;
+      var nav = document.querySelector('.nav');
+      var sn = document.getElementById('secnav');
+      if (nav) line += nav.getBoundingClientRect().height;
+      if (sn && window.getComputedStyle(sn).display !== 'none') {
+        line += sn.getBoundingClientRect().height;
+      }
+      return line;
     }
 
     function onScroll() {
-      var y = window.scrollY + 160;
+      var line = stickLine();
       var current = sections[0];
       for (var i = 0; i < sections.length; i++) {
-        if (sections[i].offsetTop <= y) current = sections[i];
+        if (sections[i].getBoundingClientRect().top <= line) current = sections[i];
       }
       if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 4) {
         current = sections[sections.length - 1];
       }
       if (current) setActive(current.id);
     }
+
+    chips.forEach(function (a) {
+      a.addEventListener('click', function () {
+        var g = a.getAttribute('data-sec');
+        // 주소 해시·부드러운 스크롤은 브라우저 기본 동작을 그대로 쓰고,
+        // 누른 순간 표시만 먼저 옮겨 준다.
+        setActive(GROUP[g] || g);
+      });
+    });
 
     var ticking = false;
     window.addEventListener('scroll', function () {
@@ -142,6 +194,8 @@
         window.requestAnimationFrame(function () { onScroll(); ticking = false; });
       }
     }, { passive: true });
+    window.addEventListener('resize', onScroll);
+    window.addEventListener('hashchange', function () { setTimeout(onScroll, 60); });
     onScroll();
   }
 

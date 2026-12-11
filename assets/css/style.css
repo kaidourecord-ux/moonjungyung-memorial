@@ -31,9 +31,11 @@
 
   /* 구조 */
   --nav-h:52px;
+  --secnav-h:42px;
   --maxw:1180px;
   --fs:1;
-  --serif:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","AppleMyungjo","Batang",serif;
+  /* 제목·소제목용 명조 — 함렛(Hahmlet) 500·600·700. 본문은 아래 산세리프(Pretendard) 그대로 */
+  --serif:"Hahmlet","Nanum Myeongjo","Noto Serif CJK KR","AppleMyungjo","Batang",serif;
   --sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,-apple-system,sans-serif;
 }
 
@@ -108,9 +110,43 @@ hr{border:0;border-top:1px solid var(--line-2);margin:0}
 }
 @media(min-width:760px){.nav-inner{padding:0 40px;gap:28px}}
 
+/* 따라오는 구역 내비게이션 — 상단 헤더(52px) 바로 아래에 붙어 스크롤을 따라온다.
+   데스크톱은 헤더에 같은 메뉴가 늘 보이므로 숨긴다. */
+.secnav{
+  position:sticky;top:var(--nav-h);z-index:99;
+  height:var(--secnav-h);
+  background:rgba(251,250,247,.9);
+  backdrop-filter:saturate(150%) blur(12px);
+  -webkit-backdrop-filter:saturate(150%) blur(12px);
+  border-bottom:1px solid var(--line-2);
+}
+@media(min-width:900px){.secnav{display:none}}
+.secnav-track{
+  display:flex;align-items:stretch;
+  height:100%;max-width:var(--maxw);margin:0 auto;padding:0 8px;
+  overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.secnav-track::-webkit-scrollbar{display:none}
+.secnav a{
+  position:relative;flex:0 0 auto;
+  display:inline-flex;align-items:center;height:100%;padding:0 11px;
+  font-size:.78rem;font-weight:600;letter-spacing:-.01em;color:var(--ink-2);
+  white-space:nowrap;transition:color .15s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.secnav a::after{
+  content:"";position:absolute;left:11px;right:11px;bottom:0;height:2px;
+  background:transparent;transition:background .15s ease;
+}
+.secnav a:hover{color:var(--ink)}
+.secnav a[aria-current="true"]{color:var(--ink)}
+.secnav a[aria-current="true"]::after{background:var(--accent)}
+.secnav a:focus-visible{outline-offset:-4px}
+
 .brand{display:flex;flex-direction:column;gap:1px;flex:0 0 auto;min-width:0}
 .brand-ko{
-  font-family:var(--serif);font-weight:500;
+  font-family:var(--serif);font-weight:600;
   font-size:.9rem;letter-spacing:.06em;color:var(--ink);
   white-space:nowrap;line-height:1.2;
 }
@@ -147,7 +183,7 @@ hr{border:0;border-top:1px solid var(--line-2);margin:0}
   display:inline-grid;place-items:center;
   width:24px;height:26px;border:1px solid var(--line);
   border-radius:2px;cursor:pointer;color:var(--ink-2);
-  font-family:var(--serif);line-height:1;
+  font-family:var(--serif);font-weight:500;line-height:1;
   transition:background .15s ease,color .15s ease,border-color .15s ease;
   -webkit-tap-highlight-color:transparent;
 }
@@ -193,7 +229,7 @@ hr{border:0;border-top:1px solid var(--line-2);margin:0}
   flex:0 0 auto;
 }
 .menu-wordmark{
-  font-family:var(--serif);font-size:.9rem;letter-spacing:.06em;color:var(--ink);font-weight:500;
+  font-family:var(--serif);font-size:.9rem;letter-spacing:.06em;color:var(--ink);font-weight:600;
 }
 .menu-close{
   width:40px;height:40px;display:grid;place-items:center;
@@ -210,7 +246,7 @@ hr{border:0;border-top:1px solid var(--line-2);margin:0}
   font-variant-numeric:tabular-nums;flex:0 0 auto;width:1.6rem;
 }
 .mi-t{
-  font-family:var(--serif);font-weight:500;font-size:1.65rem;
+  font-family:var(--serif);font-weight:600;font-size:1.65rem;
   letter-spacing:-.01em;color:var(--ink);line-height:1.2;
 }
 .menu-foot{
@@ -268,7 +304,7 @@ hr{border:0;border-top:1px solid var(--line-2);margin:0}
 @media(min-width:760px){.hero-body{padding:0 40px 64px}}
 .hero h1{
   margin:0 0 14px;
-  font-family:var(--serif);font-weight:500;
+  font-family:var(--serif);font-weight:700;
   font-size:clamp(2.2rem,6vw,4rem);
   line-height:1.26;letter-spacing:-.02em;
   color:#fff;
@@ -345,7 +381,7 @@ hr{border:0;border-top:1px solid var(--line-2);margin:0}
 .label-line{flex:1;height:1px;background:var(--line)}
 h2{
   margin:0 0 16px;
-  font-family:var(--serif);font-weight:500;
+  font-family:var(--serif);font-weight:700;
   font-size:clamp(1.75rem,3.4vw,2.4rem);
   line-height:1.34;letter-spacing:-.02em;color:var(--ink);
 }
@@ -472,6 +508,8 @@ h2{
 
 /* 자료 안내 — 사료 출처 기록 카드 */
 .archive{margin-top:46px;border-top:1px solid var(--line);padding-top:26px}
+/* 06 자료 안내는 독립 섹션이라 섹션 선과 위 여백을 겹쳐 두지 않는다 */
+#sources .archive{margin-top:0;border-top:0;padding-top:0}
 .archive-head{
   display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;
   gap:4px 20px;margin:0 0 16px;
@@ -651,7 +689,7 @@ html.lb-open{overflow:hidden}
 @media(min-width:900px){.dirs{grid-template-columns:1fr 1fr;gap:56px;align-items:start}}
 .addr-big{
   margin:0 0 8px;font-family:var(--serif);
-  font-size:clamp(1.15rem,2.2vw,1.45rem);font-weight:500;
+  font-size:clamp(1.15rem,2.2vw,1.45rem);font-weight:600;
   line-height:1.5;letter-spacing:-.01em;color:var(--ink);
 }
 .addr-sub{margin:0 0 18px;font-size:.82rem;color:var(--ink-3);line-height:1.7}
@@ -713,7 +751,7 @@ html.lb-open{overflow:hidden}
 @media(min-width:760px){.footer .cols{grid-template-columns:1.5fr 1fr;gap:56px}}
 .footer .brandline{
   display:flex;align-items:center;gap:10px;margin:0 0 16px;
-  font-family:var(--serif);font-size:1.02rem;font-weight:500;
+  font-family:var(--serif);font-size:1.02rem;font-weight:600;
   letter-spacing:.04em;color:var(--ink-inv);
 }
 .footer .brandline svg{width:20px;height:20px;flex:0 0 auto;opacity:.85}
@@ -833,7 +871,7 @@ html.contrast .dl a{color:var(--ink-2)}
    인쇄
    ============================================================ */
 @media print{
-  .nav,.menu,.tabbar,.to-top,.toast,.lightbox,.hero-actions,.hero-zoom,.map-btns,.btn,.table-links{
+  .nav,.secnav,.menu,.tabbar,.to-top,.toast,.lightbox,.hero-actions,.hero-zoom,.map-btns,.btn,.table-links{
     display:none!important;
   }
   body{background:#fff;color:#000;padding:0}
@@ -845,4 +883,16 @@ html.contrast .dl a{color:var(--ink-2)}
   .reveal{opacity:1;transform:none}
   .footer{background:#fff;color:#000}
   .footer .brandline,.footer a,.footer p{color:#000}
+}
+
+/* ============================================================
+   모바일: 따라오는 구역 내비게이션이 헤더 아래에 붙으므로
+   목표 지점이 두 겹의 막대 아래로 내려앉게 한다.
+   ============================================================ */
+@media (max-width:899px){
+  .section,
+  #visit,
+  .footer{scroll-margin-top:calc(var(--nav-h) + var(--secnav-h))}
+  .tl[id]{scroll-margin-top:calc(var(--nav-h) + var(--secnav-h) + 18px)}
+  .hero{min-height:min(calc(88svh - var(--secnav-h)),820px)}
 }

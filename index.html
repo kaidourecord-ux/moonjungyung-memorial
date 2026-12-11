@@ -25,7 +25,7 @@
 <link rel="preload" as="image" href="assets/img/statue.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
@@ -45,6 +45,7 @@
       <a class="nav-link" href="#exhibit" data-nav="exhibit">전시</a>
       <a class="nav-link" href="#course" data-nav="course">순례길</a>
       <a class="nav-link" href="#directions" data-nav="directions">오시는 길</a>
+      <a class="nav-link" href="#sources" data-nav="sources">자료</a>
     </nav>
 
     <div class="nav-tools">
@@ -62,6 +63,18 @@
   </div>
 </header>
 
+<!-- 따라오는 구역 내비게이션 (모바일·태블릿) -->
+<nav class="secnav" id="secnav" aria-label="구역 바로가기">
+  <div class="secnav-track" id="secnavTrack">
+    <a href="#visit" data-sec="visit">방문 안내</a>
+    <a href="#story" data-sec="story">생애</a>
+    <a href="#exhibit" data-sec="exhibit">전시</a>
+    <a href="#course" data-sec="course">순례길</a>
+    <a href="#directions" data-sec="directions">오시는 길</a>
+    <a href="#sources" data-sec="sources">자료</a>
+  </div>
+</nav>
+
 <!-- 모바일 전체화면 메뉴 -->
 <div class="menu" id="menu" aria-hidden="true">
   <div class="menu-top">
@@ -76,6 +89,7 @@
     <a href="#exhibit"><span class="mi-no">03</span><span class="mi-t">전시</span></a>
     <a href="#course"><span class="mi-no">04</span><span class="mi-t">순례길</span></a>
     <a href="#directions"><span class="mi-no">05</span><span class="mi-t">오시는 길</span></a>
+    <a href="#sources"><span class="mi-no">06</span><span class="mi-t">자료</span></a>
   </nav>
   <div class="menu-foot">
     <div class="a11y menu-a11y" role="group" aria-label="화면 설정">
@@ -336,90 +350,6 @@
         </li>
       </ol>
 
-      <div class="archive reveal" id="sources">
-        <div class="archive-head">
-          <h3 class="subhead">자료 안내 — 사료 출처</h3>
-          <p class="archive-meta">출처 11곳 · 확인일 2026-12-11</p>
-        </div>
-
-        <ul class="src-cards">
-          <li class="src-card">
-            <p class="sc-top"><span class="sc-no">01</span><span class="sc-year">상시 갱신</span></p>
-            <p class="sc-name"><a href="http://www.mjk1004.org" target="_blank" rel="noopener">문준경 전도사 순교기념관 공식 홈페이지</a></p>
-            <p class="sc-use">연혁 · 공지사항 · 순례코스 안내</p>
-          </li>
-          <li class="src-card">
-            <p class="sc-top"><span class="sc-no">02</span><span class="sc-year">2024</span></p>
-            <p class="sc-name"><a href="https://www.kehc.org/home/general_news/read_post/24787" target="_blank" rel="noopener">기독교대한성결교회 총회 뉴스</a></p>
-            <p class="sc-use">2층 성결교회 역사실 개관</p>
-          </li>
-          <li class="src-card">
-            <p class="sc-top"><span class="sc-no">03</span><span class="sc-year">2013 갱신</span></p>
-            <p class="sc-name"><a href="https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=37d62d60-08f7-4adc-9898-599d7b184a09" target="_blank" rel="noopener">한국관광공사 대한민국 구석구석</a></p>
-            <p class="sc-use">관람 정보 · 전시 구성 · 소장 유품</p>
-          </li>
-          <li class="src-card">
-            <p class="sc-top"><span class="sc-no">04</span><span class="sc-year">미상</span></p>
-            <p class="sc-name"><a href="https://www.shinan.go.kr/home/tour/island_tour/jeungdo/slow_city/slow_city_14/page.wscms" target="_blank" rel="noopener">신안군 문화관광 — 증도</a></p>
-            <p class="sc-use">증도 소개 · 외관·전시 사진</p>
-          </li>
-          <li class="src-card">
-            <p class="sc-top"><span class="sc-no">05</span><span class="sc-year">미상</span></p>
-            <p class="sc-name"><a href="https://shinan.grandculture.net/shinan/toc/GC09800756" target="_blank" rel="noopener">한국학중앙연구원 디지털신안문화대전</a></p>
-            <p class="sc-use">순교지 · 개척 교회 기록</p>
-          </li>
-          <li class="src-card">
-            <p class="sc-top"><span class="sc-no">06</span><span class="sc-year">미상</span></p>
-            <p class="sc-name"><a href="https://encykorea.aks.ac.kr/Article/E0076631" target="_blank" rel="noopener">한국민족문화대백과사전</a></p>
-            <p class="sc-use">생애 · 순교 개요</p>
-          </li>
-          <li class="src-card">
-            <p class="sc-top"><span class="sc-no">07</span><span class="sc-year">2010</span></p>
-            <p class="sc-name"><a href="https://www.kehcnews.co.kr/news/articleView.html?idxno=8577" target="_blank" rel="noopener">한국성결신문</a></p>
-            <p class="sc-use">목포 시절 · 신앙의 시작</p>
-          </li>
-          <li class="src-card">
-            <p class="sc-top"><span class="sc-no">08</span><span class="sc-year">2007</span></p>
-            <p class="sc-name"><a href="https://monthly.chosun.com/news/articleView.html?idxno=7716" target="_blank" rel="noopener">월간조선</a></p>
-            <p class="sc-use">개척 교회 · 전도 행적</p>
-          </li>
-          <li class="src-card">
-            <p class="sc-top"><span class="sc-no">09</span><span class="sc-year">2020</span></p>
-            <p class="sc-name"><a href="https://www.hankookilbo.com/news/article/A2020112210410003261" target="_blank" rel="noopener">한국일보</a></p>
-            <p class="sc-use">순교와 기억 · ‘섬 선교의 어머니’</p>
-          </li>
-          <li class="src-card">
-            <p class="sc-top"><span class="sc-no">10</span><span class="sc-year">2017</span></p>
-            <p class="sc-name"><a href="https://kmib.co.kr/article/20170520500006" target="_blank" rel="noopener">국민일보</a></p>
-            <p class="sc-use">순교지 · 소장 유품</p>
-          </li>
-          <li class="src-card">
-            <p class="sc-top"><span class="sc-no">11</span><span class="sc-year">미상</span></p>
-            <p class="sc-name"><a href="https://k-pilgrimageroad.org/" target="_blank" rel="noopener">한국순례길 신안지부</a></p>
-            <p class="sc-use">고무신순례길 1·2코스</p>
-          </li>
-        </ul>
-
-        <details class="disclose">
-          <summary>
-            <span>출처마다 다른 기록과 인용 기준</span>
-            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-          </summary>
-        <div class="body">
-          <ul>
-            <li><strong>임자진리교회 개척 연도</strong> — 디지털신안문화대전 기록은 1932년, 월간조선 등은 1933년으로 다릅니다. 그래서 본문에 연도를 쓰지 않았습니다.</li>
-            <li><strong>목포 압송 날짜</strong> — 9월 27일과 10월 1일로 갈립니다. 순교일(1950년 10월 5일)은 모든 출처가 일치합니다.</li>
-            <li><strong>휴관일</strong> — 기념관 공식 안내는 주일을 포함해 5종을 밝히고, 한국관광공사 안내는 주일을 빼고 4종만 적고 있습니다. 이 페이지는 공식 안내를 따르되 방문 전 전화 확인을 권합니다.</li>
-            <li><strong>관람 종료 시각</strong> — 옛 순례코스 안내 이미지에는 09:00~17:00으로 적혀 있으나, 개관시간 안내와 한국관광공사 자료가 09:30~17:30(하절기)으로 일치해 그 값을 따랐습니다.</li>
-            <li><strong>회고와 증언</strong> — 김준곤 목사 회고처럼 후대에 전해진 이야기는 1차 기록이 아니므로, ‘전해집니다’로만 소개했습니다.</li>
-            <li><strong>순교 장면의 세부 묘사와 처형 당시 발언</strong> — 1차 사료로 확인되지 않아 넣지 않았습니다.</li>
-            <li><strong>왜곡·과장이 지적된 서사</strong> — 후속 연구에서 문제가 제기된 감성적 각색은 넣지 않았습니다.</li>
-            <li><strong>방문객 수 등 비공식 수치</strong> — 관장 인터뷰 발언에 기댄 값이라 넣지 않았습니다.</li>
-            <li><strong>영상</strong> — 공식·1차 자료가 아닌 AI 생성 영상은 참고에서 제외했습니다.</li>
-          </ul>
-        </div>
-        </details>
-      </div>
     </div>
   </section>
 
@@ -630,6 +560,97 @@
       </div>
     </div>
   </section>
+
+  <!-- ============ 06 자료 안내 ============ -->
+  <section class="section" id="sources" aria-labelledby="sources-h">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="label"><span class="label-no">06</span><span>자료</span><span class="label-line" aria-hidden="true"></span></p>
+        <h2 id="sources-h">자료 안내 — 사료 출처</h2>
+        <p class="lead">위의 안내는 아래 11곳의 공개 자료를 정리한 것입니다. 확인일은 2026-12-11이며, 출처마다 기록이 다른 부분은 고치지 않고 그대로 밝혔습니다.</p>
+      </div>
+
+      <div class="archive reveal">
+        <ul class="src-cards">
+          <li class="src-card">
+            <p class="sc-top"><span class="sc-no">01</span><span class="sc-year">상시 갱신</span></p>
+            <p class="sc-name"><a href="http://www.mjk1004.org" target="_blank" rel="noopener">문준경 전도사 순교기념관 공식 홈페이지</a></p>
+            <p class="sc-use">연혁 · 공지사항 · 순례코스 안내</p>
+          </li>
+          <li class="src-card">
+            <p class="sc-top"><span class="sc-no">02</span><span class="sc-year">2024</span></p>
+            <p class="sc-name"><a href="https://www.kehc.org/home/general_news/read_post/24787" target="_blank" rel="noopener">기독교대한성결교회 총회 뉴스</a></p>
+            <p class="sc-use">2층 성결교회 역사실 개관</p>
+          </li>
+          <li class="src-card">
+            <p class="sc-top"><span class="sc-no">03</span><span class="sc-year">2013 갱신</span></p>
+            <p class="sc-name"><a href="https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=37d62d60-08f7-4adc-9898-599d7b184a09" target="_blank" rel="noopener">한국관광공사 대한민국 구석구석</a></p>
+            <p class="sc-use">관람 정보 · 전시 구성 · 소장 유품</p>
+          </li>
+          <li class="src-card">
+            <p class="sc-top"><span class="sc-no">04</span><span class="sc-year">미상</span></p>
+            <p class="sc-name"><a href="https://www.shinan.go.kr/home/tour/island_tour/jeungdo/slow_city/slow_city_14/page.wscms" target="_blank" rel="noopener">신안군 문화관광 — 증도</a></p>
+            <p class="sc-use">증도 소개 · 외관·전시 사진</p>
+          </li>
+          <li class="src-card">
+            <p class="sc-top"><span class="sc-no">05</span><span class="sc-year">미상</span></p>
+            <p class="sc-name"><a href="https://shinan.grandculture.net/shinan/toc/GC09800756" target="_blank" rel="noopener">한국학중앙연구원 디지털신안문화대전</a></p>
+            <p class="sc-use">순교지 · 개척 교회 기록</p>
+          </li>
+          <li class="src-card">
+            <p class="sc-top"><span class="sc-no">06</span><span class="sc-year">미상</span></p>
+            <p class="sc-name"><a href="https://encykorea.aks.ac.kr/Article/E0076631" target="_blank" rel="noopener">한국민족문화대백과사전</a></p>
+            <p class="sc-use">생애 · 순교 개요</p>
+          </li>
+          <li class="src-card">
+            <p class="sc-top"><span class="sc-no">07</span><span class="sc-year">2010</span></p>
+            <p class="sc-name"><a href="https://www.kehcnews.co.kr/news/articleView.html?idxno=8577" target="_blank" rel="noopener">한국성결신문</a></p>
+            <p class="sc-use">목포 시절 · 신앙의 시작</p>
+          </li>
+          <li class="src-card">
+            <p class="sc-top"><span class="sc-no">08</span><span class="sc-year">2007</span></p>
+            <p class="sc-name"><a href="https://monthly.chosun.com/news/articleView.html?idxno=7716" target="_blank" rel="noopener">월간조선</a></p>
+            <p class="sc-use">개척 교회 · 전도 행적</p>
+          </li>
+          <li class="src-card">
+            <p class="sc-top"><span class="sc-no">09</span><span class="sc-year">2020</span></p>
+            <p class="sc-name"><a href="https://www.hankookilbo.com/news/article/A2020112210410003261" target="_blank" rel="noopener">한국일보</a></p>
+            <p class="sc-use">순교와 기억 · ‘섬 선교의 어머니’</p>
+          </li>
+          <li class="src-card">
+            <p class="sc-top"><span class="sc-no">10</span><span class="sc-year">2017</span></p>
+            <p class="sc-name"><a href="https://kmib.co.kr/article/20170520500006" target="_blank" rel="noopener">국민일보</a></p>
+            <p class="sc-use">순교지 · 소장 유품</p>
+          </li>
+          <li class="src-card">
+            <p class="sc-top"><span class="sc-no">11</span><span class="sc-year">미상</span></p>
+            <p class="sc-name"><a href="https://k-pilgrimageroad.org/" target="_blank" rel="noopener">한국순례길 신안지부</a></p>
+            <p class="sc-use">고무신순례길 1·2코스</p>
+          </li>
+        </ul>
+
+        <details class="disclose">
+          <summary>
+            <span>출처마다 다른 기록과 인용 기준</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+        <div class="body">
+          <ul>
+            <li><strong>임자진리교회 개척 연도</strong> — 디지털신안문화대전 기록은 1932년, 월간조선 등은 1933년으로 다릅니다. 그래서 본문에 연도를 쓰지 않았습니다.</li>
+            <li><strong>목포 압송 날짜</strong> — 9월 27일과 10월 1일로 갈립니다. 순교일(1950년 10월 5일)은 모든 출처가 일치합니다.</li>
+            <li><strong>휴관일</strong> — 기념관 공식 안내는 주일을 포함해 5종을 밝히고, 한국관광공사 안내는 주일을 빼고 4종만 적고 있습니다. 이 페이지는 공식 안내를 따르되 방문 전 전화 확인을 권합니다.</li>
+            <li><strong>관람 종료 시각</strong> — 옛 순례코스 안내 이미지에는 09:00~17:00으로 적혀 있으나, 개관시간 안내와 한국관광공사 자료가 09:30~17:30(하절기)으로 일치해 그 값을 따랐습니다.</li>
+            <li><strong>회고와 증언</strong> — 김준곤 목사 회고처럼 후대에 전해진 이야기는 1차 기록이 아니므로, ‘전해집니다’로만 소개했습니다.</li>
+            <li><strong>순교 장면의 세부 묘사와 처형 당시 발언</strong> — 1차 사료로 확인되지 않아 넣지 않았습니다.</li>
+            <li><strong>왜곡·과장이 지적된 서사</strong> — 후속 연구에서 문제가 제기된 감성적 각색은 넣지 않았습니다.</li>
+            <li><strong>방문객 수 등 비공식 수치</strong> — 관장 인터뷰 발언에 기댄 값이라 넣지 않았습니다.</li>
+            <li><strong>영상</strong> — 공식·1차 자료가 아닌 AI 생성 영상은 참고에서 제외했습니다.</li>
+          </ul>
+        </div>
+        </details>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="footer" id="about">
@@ -643,7 +664,7 @@
         <p>이 페이지는 순례자와 방문자를 위해 공개된 공식·공공 자료를 정리한 <strong>방문자 안내용</strong> 페이지입니다. 기념관의 공식 홈페이지는 <a href="http://www.mjk1004.org" target="_blank" rel="noopener">mjk1004.org</a>이고, 관람 시간과 휴관일은 바뀔 수 있으니 방문 전 기념관(<a href="tel:061-271-3455">061-271-3455</a>)으로 확인해 주세요.</p>
         <p class="small">이 페이지의 서술은 공개 자료를 정리한 것으로, 집필자의 견해이며 기관의 공식 입장과 다를 수 있습니다.</p>
         <p class="small">사진: 기념관 입구의 문준경 전도사 동상 — 한국관광공사 · 기념관 외벽, 순례코스 지도 — 문준경 전도사 순교기념관 공식 홈페이지 · 외관·전시 장면 — 신안군 문화관광. 사진 저작권은 각 제공 기관에 있습니다. (접속일: 2026-12-11)</p>
-        <p class="small">최종 정리 2026년 12월 11일 · v2.1</p>
+        <p class="small">최종 정리 2026년 12월 11일 · v2.2</p>
         <a class="top-link" href="#top">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
           맨 위로
