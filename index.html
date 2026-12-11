@@ -95,8 +95,8 @@
 <main id="main">
 
   <!-- ============ 히어로 ============ -->
-  <section class="hero" aria-labelledby="hero-title">
-    <img class="hero-img" src="assets/img/statue.jpg" alt="문준경 전도사 순교기념관 입구에 세워진 문준경 전도사 동상. 기둥과 화분이 좌우로 놓인 대칭 구조의 복도." width="940" height="627" fetchpriority="high">
+  <section class="hero" aria-labelledby="hero-title" data-zoom="#heroPhoto" data-lb-title="문준경 전도사 동상" data-lb-meta="사진: 한국관광공사 · 문준경 전도사 순교기념관 입구">
+    <img class="hero-img" id="heroPhoto" src="assets/img/statue.jpg" alt="문준경 전도사 순교기념관 입구에 세워진 문준경 전도사 동상. 기둥과 화분이 좌우로 놓인 대칭 구조의 복도." width="940" height="627" fetchpriority="high">
     <div class="hero-body">
       <h1 id="hero-title">문준경 전도사<br>순교기념관</h1>
       <p class="hero-sub">1891–1950, 섬에서 섬으로 복음을 전한 전도사</p>
@@ -105,6 +105,10 @@
         <a class="btn btn-outline-inv" href="#directions">오시는 길</a>
       </div>
     </div>
+    <button class="hero-zoom" type="button" data-zoom="#heroPhoto" data-lb-title="문준경 전도사 동상" data-lb-meta="사진: 한국관광공사 · 문준경 전도사 순교기념관 입구" aria-label="동상 사진 크게 보기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></svg>
+      <span>사진 크게 보기</span>
+    </button>
     <p class="hero-credit">사진: 한국관광공사</p>
   </section>
 
@@ -208,8 +212,20 @@
         <p class="lead">문준경(1891~1950) 전도사가 걸어온 길을 여덟 장으로 정리했습니다. 1차 사료와 공식 자료로 확인된 내용만 담고, 출처가 갈리는 부분은 날짜를 비워 두었습니다.</p>
       </div>
 
+      <nav class="tl-jump reveal" aria-label="연표 연도 바로가기">
+        <p class="tl-jump-lbl">연도</p>
+        <ul class="tl-jump-list">
+          <li><a href="#tl-1891" data-jump="tl-1891" aria-label="1891년 항목으로 이동">1891</a></li>
+          <li><a href="#tl-1931" data-jump="tl-1931" aria-label="1931년 항목으로 이동">1931</a></li>
+          <li><a href="#tl-1935" data-jump="tl-1935" aria-label="1935년 항목으로 이동">1935</a></li>
+          <li><a href="#tl-1943" data-jump="tl-1943" aria-label="1943년 항목으로 이동">1943</a></li>
+          <li><a href="#tl-1950" data-jump="tl-1950" aria-label="1950년 항목으로 이동">1950</a></li>
+          <li><a href="#tl-2009" data-jump="tl-2009" aria-label="2009년 항목으로 이동">2009</a></li>
+        </ul>
+      </nav>
+
       <ol class="timeline">
-        <li class="tl reveal">
+        <li class="tl reveal" id="tl-1891">
           <p class="tl-year">1891</p>
           <div class="tl-body">
             <h3>‘도서복음의 어머니’</h3>
@@ -237,7 +253,7 @@
           </div>
         </li>
 
-        <li class="tl reveal">
+        <li class="tl reveal" id="tl-1931">
           <p class="tl-year">1931</p>
           <div class="tl-body">
             <h3>경성성서학원으로</h3>
@@ -251,7 +267,7 @@
           </div>
         </li>
 
-        <li class="tl reveal">
+        <li class="tl reveal" id="tl-1935">
           <p class="tl-year">1935</p>
           <div class="tl-body">
             <h3>섬에서 섬으로</h3>
@@ -278,7 +294,7 @@
           </div>
         </li>
 
-        <li class="tl reveal">
+        <li class="tl reveal" id="tl-1943">
           <p class="tl-year">1943</p>
           <div class="tl-body">
             <h3>어려운 시기</h3>
@@ -291,7 +307,7 @@
           </div>
         </li>
 
-        <li class="tl reveal">
+        <li class="tl reveal" id="tl-1950">
           <p class="tl-year">1950</p>
           <div class="tl-body">
             <h3>돌아온 섬</h3>
@@ -306,7 +322,7 @@
           </div>
         </li>
 
-        <li class="tl reveal">
+        <li class="tl reveal" id="tl-2009">
           <p class="tl-year">2009</p>
           <div class="tl-body">
             <h3>기억하는 자리</h3>
@@ -320,11 +336,75 @@
         </li>
       </ol>
 
-      <details class="disclose reveal">
-        <summary>
-          <span>자료 안내 — 출처마다 다른 기록과 인용 기준</span>
-          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-        </summary>
+      <div class="archive reveal" id="sources">
+        <div class="archive-head">
+          <h3 class="subhead">자료 안내 — 사료 출처</h3>
+          <p class="archive-meta">출처 11곳 · 확인일 2026-12-11</p>
+        </div>
+
+        <ul class="src-cards">
+          <li class="src-card">
+            <p class="sc-top"><span class="sc-no">01</span><span class="sc-year">상시 갱신</span></p>
+            <p class="sc-name"><a href="http://www.mjk1004.org" target="_blank" rel="noopener">문준경 전도사 순교기념관 공식 홈페이지</a></p>
+            <p class="sc-use">연혁 · 공지사항 · 순례코스 안내</p>
+          </li>
+          <li class="src-card">
+            <p class="sc-top"><span class="sc-no">02</span><span class="sc-year">2024</span></p>
+            <p class="sc-name"><a href="https://www.kehc.org/home/general_news/read_post/24787" target="_blank" rel="noopener">기독교대한성결교회 총회 뉴스</a></p>
+            <p class="sc-use">2층 성결교회 역사실 개관</p>
+          </li>
+          <li class="src-card">
+            <p class="sc-top"><span class="sc-no">03</span><span class="sc-year">2013 갱신</span></p>
+            <p class="sc-name"><a href="https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=37d62d60-08f7-4adc-9898-599d7b184a09" target="_blank" rel="noopener">한국관광공사 대한민국 구석구석</a></p>
+            <p class="sc-use">관람 정보 · 전시 구성 · 소장 유품</p>
+          </li>
+          <li class="src-card">
+            <p class="sc-top"><span class="sc-no">04</span><span class="sc-year">미상</span></p>
+            <p class="sc-name"><a href="https://www.shinan.go.kr/home/tour/island_tour/jeungdo/slow_city/slow_city_14/page.wscms" target="_blank" rel="noopener">신안군 문화관광 — 증도</a></p>
+            <p class="sc-use">증도 소개 · 외관·전시 사진</p>
+          </li>
+          <li class="src-card">
+            <p class="sc-top"><span class="sc-no">05</span><span class="sc-year">미상</span></p>
+            <p class="sc-name"><a href="https://shinan.grandculture.net/shinan/toc/GC09800756" target="_blank" rel="noopener">한국학중앙연구원 디지털신안문화대전</a></p>
+            <p class="sc-use">순교지 · 개척 교회 기록</p>
+          </li>
+          <li class="src-card">
+            <p class="sc-top"><span class="sc-no">06</span><span class="sc-year">2015 집필</span></p>
+            <p class="sc-name"><a href="https://encykorea.aks.ac.kr/Article/E0076631" target="_blank" rel="noopener">한국민족문화대백과사전</a></p>
+            <p class="sc-use">생애 · 순교 개요</p>
+          </li>
+          <li class="src-card">
+            <p class="sc-top"><span class="sc-no">07</span><span class="sc-year">2010</span></p>
+            <p class="sc-name"><a href="https://www.kehcnews.co.kr/news/articleView.html?idxno=8577" target="_blank" rel="noopener">한국성결신문</a></p>
+            <p class="sc-use">목포 시절 · 신앙의 시작</p>
+          </li>
+          <li class="src-card">
+            <p class="sc-top"><span class="sc-no">08</span><span class="sc-year">2007</span></p>
+            <p class="sc-name"><a href="https://monthly.chosun.com/news/articleView.html?idxno=7716" target="_blank" rel="noopener">월간조선</a></p>
+            <p class="sc-use">개척 교회 · 전도 행적</p>
+          </li>
+          <li class="src-card">
+            <p class="sc-top"><span class="sc-no">09</span><span class="sc-year">2020</span></p>
+            <p class="sc-name"><a href="https://www.hankookilbo.com/news/article/A2020112210410003261" target="_blank" rel="noopener">한국일보</a></p>
+            <p class="sc-use">순교와 기억 · ‘섬 선교의 어머니’</p>
+          </li>
+          <li class="src-card">
+            <p class="sc-top"><span class="sc-no">10</span><span class="sc-year">2017</span></p>
+            <p class="sc-name"><a href="https://kmib.co.kr/article/20170520500006" target="_blank" rel="noopener">국민일보</a></p>
+            <p class="sc-use">순교지 · 소장 유품</p>
+          </li>
+          <li class="src-card">
+            <p class="sc-top"><span class="sc-no">11</span><span class="sc-year">미상</span></p>
+            <p class="sc-name"><a href="https://k-pilgrimageroad.org/" target="_blank" rel="noopener">한국순례길 신안지부</a></p>
+            <p class="sc-use">고무신순례길 1·2코스</p>
+          </li>
+        </ul>
+
+        <details class="disclose">
+          <summary>
+            <span>출처마다 다른 기록과 인용 기준</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
         <div class="body">
           <ul>
             <li><strong>임자진리교회 개척 연도</strong> — 디지털신안문화대전 기록은 1932년, 월간조선 등은 1933년으로 다릅니다. 그래서 본문에 연도를 쓰지 않았습니다.</li>
@@ -338,7 +418,8 @@
             <li><strong>영상</strong> — 공식·1차 자료가 아닌 AI 생성 영상은 참고에서 제외했습니다.</li>
           </ul>
         </div>
-      </details>
+        </details>
+      </div>
     </div>
   </section>
 
@@ -403,10 +484,13 @@
 
     <div class="photos">
       <figure class="figure bleed reveal">
-        <img src="assets/img/hero-wide.jpg" alt="문준경 전도사 순교기념관 건물 외벽. ‘문준경전도사순교기념관’ 글자와 요한복음 12장 24절 말씀이 새겨져 있다." width="1200" height="900" loading="lazy" decoding="async">
+        <button class="fig-zoom" type="button" data-zoom data-lb-title="기념관 외벽 — 요한복음 12장 24절" data-lb-meta="출처: 문준경 전도사 순교기념관 공식 홈페이지 · 접속일: 2026-12-11" data-lb-note="“밀알 하나가 땅에 떨어져 죽지 아니하면 한 알 그대로 있고, 죽으면 많은 열매를 맺느니라” 요 12:24" aria-label="기념관 외벽 사진 크게 보기">
+          <img src="assets/img/hero-wide.jpg" alt="문준경 전도사 순교기념관 건물 외벽. ‘문준경전도사순교기념관’ 글자와 요한복음 12장 24절 말씀이 새겨져 있다." width="1200" height="900" loading="lazy" decoding="async">
+        </button>
         <div class="wrap-cap">
           <figcaption>기념관 외벽 — 요한복음 12장 24절 말씀이 새겨져 있다 (출처: 문준경 전도사 순교기념관 공식 홈페이지, 접속일: 2026-12-11)
             <span class="cap-note">“밀알 하나가 땅에 떨어져 죽지 아니하면 한 알 그대로 있고, 죽으면 많은 열매를 맺느니라” 요 12:24</span>
+            <span class="zoom-hint">사진을 누르면 크게 볼 수 있습니다.</span>
           </figcaption>
         </div>
       </figure>
@@ -559,7 +643,7 @@
         <p>이 페이지는 순례자와 방문자를 위해 공개된 공식·공공 자료를 정리한 <strong>방문자 안내용</strong> 페이지입니다. 기념관의 공식 홈페이지는 <a href="http://www.mjk1004.org" target="_blank" rel="noopener">mjk1004.org</a>이고, 관람 시간과 휴관일은 바뀔 수 있으니 방문 전 기념관(<a href="tel:061-271-3455">061-271-3455</a>)으로 확인해 주세요.</p>
         <p class="small">이 페이지의 서술은 공개 자료를 정리한 것으로, 집필자의 견해이며 기관의 공식 입장과 다를 수 있습니다.</p>
         <p class="small">사진: 기념관 입구의 문준경 전도사 동상 — 한국관광공사 · 기념관 외벽, 순례코스 지도 — 문준경 전도사 순교기념관 공식 홈페이지 · 외관·전시 장면 — 신안군 문화관광. 사진 저작권은 각 제공 기관에 있습니다. (접속일: 2026-12-11)</p>
-        <p class="small">최종 정리 2026년 12월 11일 · v2.0</p>
+        <p class="small">최종 정리 2026년 12월 11일 · v2.1</p>
         <a class="top-link" href="#top">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
           맨 위로
@@ -592,6 +676,22 @@
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
 </button>
 <div class="toast" id="toast" role="status" aria-live="polite">주소를 복사했습니다</div>
+
+<!-- 사진 크게 보기 -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+  <button class="lb-backdrop" type="button" data-lb-close tabindex="-1" aria-label="크게 보기 닫기"></button>
+  <figure class="lb-figure">
+    <img class="lb-img" id="lbImg" src="assets/img/statue.jpg" alt="" width="1200" height="900" decoding="async">
+    <figcaption class="lb-cap">
+      <strong id="lbTitle"></strong>
+      <span class="lb-meta" id="lbMeta"></span>
+      <span class="lb-note" id="lbNote"></span>
+    </figcaption>
+  </figure>
+  <button class="lb-close" type="button" data-lb-close aria-label="크게 보기 닫기">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+</div>
 
 <script src="assets/js/app.js" defer></script>
 </body>

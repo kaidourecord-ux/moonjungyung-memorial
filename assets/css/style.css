@@ -427,6 +427,35 @@ h2{
 }
 .tl .src{margin-top:14px}
 
+/* 연표 연도 바로가기 */
+.tl-jump{display:grid;gap:10px;margin:0 0 22px}
+.tl-jump-lbl{
+  margin:0;font-size:.7rem;font-weight:600;letter-spacing:.14em;color:var(--ink-3);
+}
+.tl-jump-list{display:flex;gap:5px;list-style:none;margin:0;padding:0}
+.tl-jump-list li{flex:1 1 0;min-width:0;display:flex}
+.tl-jump-list a{
+  flex:1 1 auto;min-height:44px;
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--line);background:var(--surface);
+  font-size:.92rem;font-weight:600;letter-spacing:.02em;color:var(--ink-2);
+  font-variant-numeric:tabular-nums;
+  transition:background .15s ease,color .15s ease,border-color .15s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.tl-jump-list a:hover{border-color:var(--ink);color:var(--ink)}
+.tl-jump-list a[aria-current="true"]{background:var(--ink);border-color:var(--ink);color:var(--ink-inv)}
+.tl-jump-list a[aria-current="true"]:hover{color:var(--ink-inv)}
+@media(min-width:760px){
+  .tl-jump{grid-template-columns:auto 1fr;align-items:center;gap:18px}
+  .tl-jump-list{gap:8px}
+  .tl-jump-list li{flex:0 0 auto}
+  .tl-jump-list a{min-width:74px}
+}
+/* 바로가기로 찾아간 항목 */
+.tl[id]{scroll-margin-top:calc(var(--nav-h) + 18px)}
+.tl:target .tl-year{color:var(--accent)}
+
 /* 자료 안내 (접이식) */
 .disclose{margin-top:40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .disclose > summary{
@@ -440,6 +469,106 @@ h2{
 .disclose ul{margin:0;padding-left:1.1em}
 .disclose li{font-size:.81rem;line-height:1.78;color:var(--ink-2);margin-bottom:7px}
 .disclose strong{color:var(--ink);font-weight:600}
+
+/* 자료 안내 — 사료 출처 기록 카드 */
+.archive{margin-top:46px;border-top:1px solid var(--line);padding-top:26px}
+.archive-head{
+  display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;
+  gap:4px 20px;margin:0 0 16px;
+}
+.archive-head .subhead{margin:0}
+.archive-meta{
+  margin:0;font-size:.74rem;color:var(--ink-3);letter-spacing:.02em;
+  font-variant-numeric:tabular-nums;
+}
+.src-cards{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+@media(min-width:720px){.src-cards{grid-template-columns:1fr 1fr}}
+@media(min-width:1060px){.src-cards{grid-template-columns:repeat(3,1fr)}}
+.src-card{
+  background:var(--surface);border:1px solid var(--line-2);
+  padding:13px 16px 15px;display:grid;gap:5px;align-content:start;
+}
+.sc-top{
+  display:flex;align-items:baseline;gap:10px;margin:0;
+  font-size:.68rem;letter-spacing:.1em;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;
+}
+.sc-no{letter-spacing:.12em}
+.sc-year{color:var(--accent);font-weight:600;letter-spacing:.04em}
+.sc-name{
+  margin:0;font-family:var(--serif);font-size:.98rem;font-weight:600;
+  line-height:1.5;letter-spacing:-.01em;color:var(--ink);
+}
+.sc-name a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.sc-name a:hover{text-decoration-color:var(--accent);color:var(--accent)}
+.sc-use{margin:0;font-size:.78rem;line-height:1.7;color:var(--ink-3)}
+.archive .disclose{margin-top:24px;border-bottom:0}
+.archive .disclose > summary{font-size:.82rem;color:var(--ink-2)}
+
+/* 사진 크게 보기 — 버튼·힌트 */
+.fig-zoom{
+  display:block;width:100%;padding:0;border:0;background:none;
+  cursor:zoom-in;-webkit-tap-highlight-color:transparent;
+}
+.fig-zoom img{width:100%;height:auto}
+.zoom-hint{
+  display:block;margin-top:4px;font-size:.72rem;color:var(--ink-3);
+}
+.zoom-hint::before{content:"⌕ ";font-size:.86em}
+.hero-zoom{
+  position:absolute;top:34px;right:14px;z-index:2;
+  display:inline-flex;align-items:center;gap:7px;
+  min-height:40px;padding:0 12px;
+  border:1px solid rgba(255,255,255,.5);border-radius:2px;
+  background:rgba(18,18,16,.34);color:#fff;
+  font-size:.72rem;font-weight:600;letter-spacing:-.01em;
+  cursor:zoom-in;transition:background .16s ease,border-color .16s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.hero-zoom:hover{background:rgba(18,18,16,.6);border-color:#fff}
+.hero-zoom svg{width:15px;height:15px;flex:0 0 auto}
+@media(max-width:479px){.hero-zoom span{display:none}.hero-zoom{padding:0 10px}}
+
+/* 사진 크게 보기 — 라이트박스 */
+.lightbox{position:fixed;inset:0;z-index:220;display:flex;align-items:center;justify-content:center;padding:16px}
+.lightbox[hidden]{display:none}
+.lb-backdrop{
+  position:absolute;inset:0;width:100%;height:100%;
+  border:0;padding:0;margin:0;cursor:zoom-out;
+  background:rgba(10,10,9,.965);
+  -webkit-backdrop-filter:blur(6px) saturate(90%);
+  backdrop-filter:blur(6px) saturate(90%);
+}
+.lb-figure{
+  position:relative;z-index:1;margin:0;
+  display:flex;flex-direction:column;gap:12px;
+  max-width:min(1180px,100%);max-height:100%;
+}
+.lb-img{
+  display:block;margin:0 auto;width:auto;height:auto;
+  max-width:100%;max-height:calc(100svh - 168px);
+  object-fit:contain;background:#000;
+}
+.lb-cap{margin:0;font-size:.78rem;line-height:1.7;color:#CFCAC0}
+.lb-cap strong{
+  display:block;margin-bottom:3px;
+  font-family:var(--serif);font-size:.98rem;font-weight:600;
+  letter-spacing:-.01em;color:#fff;
+}
+.lb-cap .lb-meta{display:block}
+.lb-cap .lb-note{display:block;margin-top:2px;color:#B4AFA6}
+.lb-close{
+  position:absolute;z-index:2;
+  top:calc(10px + env(safe-area-inset-top));right:10px;
+  width:48px;height:48px;display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.5);border-radius:2px;
+  background:rgba(18,18,16,.5);color:#fff;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.lb-close:hover{background:rgba(18,18,16,.8);border-color:#fff}
+.lb-close svg{width:20px;height:20px}
+.lb-close:focus-visible{outline-color:#fff}
+html.lb-open{overflow:hidden}
 
 /* ============================================================
    03 전시 — 층 탭 + 정의 리스트 + 사진
@@ -706,7 +835,7 @@ html.contrast .dl a{color:var(--ink-2)}
    인쇄
    ============================================================ */
 @media print{
-  .nav,.menu,.tabbar,.to-top,.toast,.hero-actions,.map-btns,.btn,.table-links{
+  .nav,.menu,.tabbar,.to-top,.toast,.lightbox,.hero-actions,.hero-zoom,.map-btns,.btn,.table-links{
     display:none!important;
   }
   body{background:#fff;color:#000;padding:0}

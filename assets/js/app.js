@@ -5,6 +5,7 @@
    - 모바일 전체화면 메뉴
    - 접근성 설정(글자 크기 3단 · 고대비) 저장
    - 전시 층 탭, 스크롤 등장, 주소 복사, 맨 위로
+   - 연표 연도 바로가기 · 사진 크게 보기(라이트박스)
    - PWA 서비스 워커 등록
    ============================================================ */
 (function () {
@@ -255,6 +256,139 @@
     });
   }
 
+  /* ---------- 5-1. 연표 연도 바로가기 ---------- */
+
+  function initJump() {
+    var links = Array.prototype.slice.call(document.querySelectorAll('[data-jump]'));
+    if (!links.length) return;
+
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function markActive(id) {
+      links.forEach(function (a) {
+        if (a.getAttribute('data-jump') === id) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    }
+
+    function go(id) {
+      var target = document.getElementById(id);
+      if (!target) return;
+      target.setAttribute('tabindex', '-1');
+      try { target.focus({ preventScroll: true }); } catch (e) { target.focus(); }
+      if (target.scrollIntoView) {
+        target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      }
+      markActive(id);
+    }
+
+    links.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var id = a.getAttribute('data-jump');
+        go(id);
+        // 주소창에도 남겨 함께 공유·북마크할 수 있게 한다
+        if (window.history && history.replaceState) {
+          try { history.replaceState(null, '', '#' + id); } catch (err) {}
+        }
+      });
+    });
+
+    // 화면 위쪽 기준선(헤더 아래)을 지난 마지막 연도에 표시
+    var items = Array.prototype.slice.call(document.querySelectorAll('.tl[id]'));
+    if (!items.length) return;
+    var line = 172;
+    try {
+      var navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'), 10);
+      if (navH > 0) line = navH + 120;
+    } catch (e) {}
+
+    function sync() {
+      var cur = items[0].id;
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].getBoundingClientRect().top <= line) cur = items[i].id;
+      }
+      markActive(cur);
+    }
+
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(function () { sync(); ticking = false; });
+      }
+    }, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  }
+
+  /* ---------- 5-2. 사진 크게 보기 (라이트박스) ---------- */
+
+  function initLightbox() {
+    var lb = document.getElementById('lightbox');
+    if (!lb) return;
+    var lbImg = document.getElementById('lbImg');
+    var lbTitle = document.getElementById('lbTitle');
+    var lbMeta = document.getElementById('lbMeta');
+    var lbNote = document.getElementById('lbNote');
+    var closeBtn = lb.querySelector('.lb-close');
+    var lastFocus = null;
+    var isOpen = false;
+
+    function imageOf(trigger) {
+      var sel = trigger.getAttribute('data-zoom');
+      if (sel) return document.querySelector(sel);
+      return trigger.tagName === 'IMG' ? trigger : trigger.querySelector('img');
+    }
+
+    function open(trigger) {
+      var pic = imageOf(trigger);
+      if (!pic) return;
+      lbImg.src = pic.currentSrc || pic.src;
+      lbImg.alt = pic.alt || '';
+      lbTitle.textContent = trigger.getAttribute('data-lb-title') || '';
+      lbMeta.textContent = trigger.getAttribute('data-lb-meta') || '';
+      var note = trigger.getAttribute('data-lb-note') || '';
+      lbNote.textContent = note;
+      lbNote.hidden = !note;
+      lastFocus = document.activeElement;
+      lb.hidden = false;
+      document.documentElement.classList.add('lb-open');
+      isOpen = true;
+      document.body.style.overflow = 'hidden';
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function close() {
+      if (!isOpen) return;
+      lb.hidden = true;
+      document.documentElement.classList.remove('lb-open');
+      document.body.style.overflow = '';
+      isOpen = false;
+      if (lastFocus && lastFocus.focus) {
+        try { lastFocus.focus({ preventScroll: true }); } catch (e) { lastFocus.focus(); }
+      }
+    }
+
+    lb.addEventListener('click', function (e) {
+      if (e.target.closest('[data-lb-close]') || !e.target.closest('.lb-figure')) close();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (isOpen && e.key === 'Escape') close();
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-zoom]'), function (trigger) {
+      trigger.addEventListener('click', function (e) {
+        // 히어로 전체가 트리거일 때, 그 안의 다른 링크·버튼 클릭은 그대로 둔다
+        var inner = e.target.closest ? e.target.closest('a,button') : null;
+        if (inner && inner !== trigger) return;
+        e.preventDefault();
+        open(trigger);
+      });
+    });
+  }
+
   /* ---------- 6. 스크롤 등장 ---------- */
 
   function initReveal() {
@@ -363,6 +497,8 @@
     initMenu();
     initA11y();
     initTabs();
+    initJump();
+    initLightbox();
     initReveal();
     initCopy();
     initTop();
